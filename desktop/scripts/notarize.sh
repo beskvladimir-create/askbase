@@ -20,10 +20,10 @@ PROFILE="${NOTARY_PROFILE:-askbase}"
 
 if ! xcrun notarytool history --keychain-profile "$PROFILE" >/dev/null 2>&1; then
   cat >&2 <<EOF
-нет профиля notarytool «$PROFILE». Создайте один раз:
-  xcrun notarytool store-credentials $PROFILE --apple-id <Apple ID> --team-id 93VF38C6GZ
+нет профиля notarytool «${PROFILE}». Создайте один раз:
+  xcrun notarytool store-credentials ${PROFILE} --apple-id <Apple ID> --team-id 93VF38C6GZ
 или возьмите существующий:
-  NOTARY_PROFILE=pii-roundtrip $0 $TARGET
+  NOTARY_PROFILE=pii-roundtrip ${0} ${TARGET}
 EOF
   exit 1
 fi

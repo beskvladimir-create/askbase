@@ -46,3 +46,20 @@ def test_the_application_version_is_the_same_everywhere():
         found[name] = versions
     everything = set().union(*found.values())
     assert len(everything) == 1, f"версии разошлись: {found}"
+
+
+# В bash 3.2, который и стоит в macOS, «$PROFILE» внутри heredoc разбирается
+# как имя переменной вместе с первым байтом кавычки-ёлочки, и под set -u
+# сценарий падает с «PROFILE?: unbound variable». Поймали это уже на живом
+# прогоне подписи. Фигурные скобки снимают неоднозначность, и правило дешевле
+# проверить, чем вспомнить.
+BARE_VAR_BEFORE_NON_ASCII = re.compile(r"\$[A-Za-z_][A-Za-z0-9_]*(?=[^\x00-\x7F])")
+
+
+def test_shell_scripts_brace_variables_that_touch_non_ascii():
+    bad = []
+    for sh in sorted((APP / "scripts").glob("*.sh")):
+        for m in BARE_VAR_BEFORE_NON_ASCII.finditer(sh.read_text(encoding="utf-8")):
+            line = sh.read_text(encoding="utf-8")[: m.start()].count("\n") + 1
+            bad.append(f"{sh.name}:{line}: {m.group(0)}")
+    assert not bad, "нужны фигурные скобки, bash 3.2 съест первый байт символа: " + ", ".join(bad)
