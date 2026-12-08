@@ -33,7 +33,7 @@ cd desktop && .venv/bin/python -m askbase
 ## Проверки
 
 ```bash
-./scripts/test_all.sh          # 804 теста, модель не нужна
+./scripts/test_all.sh          # 805 тестов, модель не нужна
 .venv/bin/python -m ruff check .
 python scripts/build_site.py --check
 ```

@@ -28,3 +28,21 @@ def test_every_nl2sql_app_import_is_in_the_spec():
     assert wanted, "no imports found, so this test is checking nothing"
     missing = sorted(w for w in wanted if f'"{w}"' not in spec)
     assert not missing, f"not in askbase.spec hiddenimports: {missing}"
+
+
+# Версия живёт в трёх местах: pyproject десктопа, spec PyInstaller и PLIST в
+# make_app.py. Разойдясь, они дают образ с одним номером в имени и другим
+# внутри бандла, а имя файла берётся из Info.plist. Ошибка видна только после
+# сборки, подписи и нотаризации, то есть в самом дорогом месте.
+VERSION = re.compile(r'(?:^version = |version=|"CFBundleVersion": |"CFBundleShortVersionString": )"([\d.]+)"', re.M)
+
+
+def test_the_application_version_is_the_same_everywhere():
+    found = {}
+    for name in ("pyproject.toml", "askbase.spec", "scripts/make_app.py"):
+        text = (APP / name).read_text(encoding="utf-8")
+        versions = set(VERSION.findall(text))
+        assert versions, f"{name}: номер версии не найден"
+        found[name] = versions
+    everything = set().union(*found.values())
+    assert len(everything) == 1, f"версии разошлись: {found}"

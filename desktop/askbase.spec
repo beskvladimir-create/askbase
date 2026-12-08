@@ -47,7 +47,7 @@ app = BUNDLE(
     name="Askbase.app",
     icon="askbase/icon.icns",
     bundle_identifier="tech.besk.askbase",
-    version="0.1.1",
+    version="0.1.2",
     info_plist={
         "CFBundleName": "Askbase",
         "CFBundleDisplayName": "Askbase",

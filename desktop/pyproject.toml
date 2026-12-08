@@ -1,6 +1,6 @@
 [project]
 name = "askbase-desktop"
-version = "0.1.1"
+version = "0.1.2"
 description = "Ask your database in plain words, with the model on your own machine"
 requires-python = ">=3.11"
 dependencies = ["PySide6>=6.7", "sqlglot>=25.0"]
