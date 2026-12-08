@@ -49,6 +49,41 @@ skips every interface test, which is how a window that could not answer a
 question reached a packaged build.
 
 
+## Releasing for macOS
+
+Build, sign, notarise, pack. Run it from an ordinary Terminal: the private key
+lives in the login keychain and a process outside the user's session cannot see
+it, so codesign answers "no identity found" while the certificate sits there.
+
+```bash
+cd desktop
+.venv/bin/pyinstaller askbase.spec --noconfirm   # dist/Askbase.app
+scripts/sign_mac.sh                              # Developer ID, hardened runtime
+scripts/notarize.sh dist/Askbase.app             # Apple's verdict, ticket stapled
+python scripts/make_dmg.py                       # the image, signed and notarised
+```
+
+The notarytool profile is made once:
+
+```bash
+xcrun notarytool store-credentials askbase --apple-id <Apple ID> --team-id 93VF38C6GZ
+```
+
+The app-specific password comes from appleid.apple.com. Neither it nor the
+certificate goes into the repository. The existing `pii-roundtrip` profile works
+too, same developer team: `NOTARY_PROFILE=pii-roundtrip`.
+
+`make_dmg.py` refuses to pack an unsigned application. It used to pack one, with
+a single line at the end of the output as the warning, and that is how release
+0.1.1 went out as a build macOS opens only after the person allows it by hand.
+To check a finished image:
+
+```bash
+spctl -a -vvv -t install dist/Askbase-<version>-macos-arm64.dmg
+xcrun stapler validate dist/Askbase-<version>-macos-arm64.dmg
+```
+
+
 ## Rules for changes
 
 - **A behaviour change comes with a test that fails before the fix.** Release

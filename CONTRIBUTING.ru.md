@@ -50,6 +50,41 @@ GitHub Actions прогоняет ровно эти три команды на �
 умело отвечать на вопрос, попало в собранный выпуск.
 
 
+## Выпуск для macOS
+
+Сборка, подпись, нотаризация, образ. Запускать из обычного Терминала: закрытый
+ключ лежит в связке ключей входа, и процессу вне сеанса пользователя он не
+виден, codesign тогда отвечает «no identity found», хотя сертификат на месте.
+
+```bash
+cd desktop
+.venv/bin/pyinstaller askbase.spec --noconfirm   # dist/Askbase.app
+scripts/sign_mac.sh                              # Developer ID, hardened runtime
+scripts/notarize.sh dist/Askbase.app             # вердикт Apple, талон прикреплён
+python scripts/make_dmg.py                       # образ, подписан и нотаризован
+```
+
+Профиль notarytool создаётся один раз:
+
+```bash
+xcrun notarytool store-credentials askbase --apple-id <Apple ID> --team-id 93VF38C6GZ
+```
+
+Пароль приложения берётся на appleid.apple.com. Ни он, ни сертификат в
+репозиторий не кладутся. Подходит и существующий профиль `pii-roundtrip`,
+команда разработчика та же: `NOTARY_PROFILE=pii-roundtrip`.
+
+`make_dmg.py` отказывается паковать неподписанное приложение. Раньше он его
+паковал, а единственным напоминанием была строка в конце вывода, и так наружу
+ушёл выпуск 0.1.1, который macOS открывает только через «разрешить вручную».
+Проверить готовый образ:
+
+```bash
+spctl -a -vvv -t install dist/Askbase-<версия>-macos-arm64.dmg
+xcrun stapler validate dist/Askbase-<версия>-macos-arm64.dmg
+```
+
+
 ## Правила изменений
 
 - **Изменение поведения приходит вместе с тестом, который падает до

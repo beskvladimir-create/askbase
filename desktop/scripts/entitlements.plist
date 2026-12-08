@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- CPython and libffi allocate executable memory at run time, which the
+	     hardened runtime forbids by default. Without these two the application
+	     is signed and notarised and then dies at the first ctypes call. The
+	     same pair is used by pii-roundtrip, where it was found the hard way.
+	     Nothing else is granted: no camera, no microphone, no disabled library
+	     validation, no relaxed dyld environment. -->
+	<key>com.apple.security.cs.allow-jit</key>
+	<true/>
+	<key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+	<true/>
+</dict>
+</plist>
