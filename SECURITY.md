@@ -16,7 +16,7 @@ use GitHub. Either way, do not open a public issue for a vulnerability, and do
 not attach a real database or real data from one. You will get an answer within
 7 days.
 
-Only the latest release is supported. Today that is 0.1.1.
+Only the latest release is supported. Today that is 0.1.2.
 
 A wrong answer or a wrong query is a quality problem, not a vulnerability, and
 belongs in a public issue with an invented database. A vulnerability is, for
@@ -65,10 +65,14 @@ typed, the generated query, the number of rows, the elapsed time and the path
 to the file. Never a result row. It lives beside the settings and can be
 emptied from the settings screen.
 
-**The build is not signed.** There is no Apple developer certificate and no
-notarisation yet, so macOS asks you to allow the application once. Check the
-SHA-256 of the disk image against the one in the release notes before you open
-it.
+**The build is signed and notarised, from 0.1.2 on.** The application and the
+disk image carry a Developer ID Application signature issued to Vladimir
+Beskorovainyi (team 93VF38C6GZ), the image is notarised by Apple and the
+notarisation ticket is stapled to it, so macOS opens it without asking you to
+allow anything. What the signature tells you is who built the file and that it
+has not changed since. It is not a statement that the code is safe, so check
+the SHA-256 of the image against the one in the release notes anyway. Releases
+0.1.0 and 0.1.1 are unsigned and stay that way.
 
 **Prompt injection is a real risk and the parser is the answer to it.** Text
 in your own data, a column comment or a crafted table name can steer a model.

@@ -1,20 +1,20 @@
-<!--meta {"path": "/install/", "type": "technical", "published": "2026-10-23"}-->
+<!--meta {"path": "/install/", "type": "technical", "published": "2026-10-23", "checked": "2026-12-08"}-->
 <article class="page">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Askbase</a> / Install</nav>
-    <div class="eyebrow">Install &middot; version 0.1.1 &middot; macOS, Apple Silicon</div>
-    <h1>Download Askbase, and let macOS open it the first time</h1>
+    <div class="eyebrow">Install &middot; version 0.1.2 &middot; macOS, Apple Silicon</div>
+    <h1>Download Askbase, signed and notarised</h1>
     <div class="prose">
-      <p class="lead">The build is not signed with an Apple developer certificate yet, so macOS will refuse to open it until you allow it once. That takes two clicks, and this page shows exactly where. It also explains what the warning actually means, because a product that asks you to wave a security prompt away owes you that.</p>
+      <p class="lead">From version 0.1.2 the build carries a Developer ID signature and an Apple notarisation ticket, so macOS opens it without asking you to allow anything. This page explains what that signature does and does not tell you, and how to check the file yourself before you open it, because a signature is a statement about who built a file and not a certificate of good behaviour.</p>
 
       <div class="links">
-        <a class="btn primary" href="https://github.com/beskvladimir-create/askbase/releases/download/v0.1.1/Askbase-0.1.1-macos-arm64.dmg">Download for macOS, 35 MB</a>
+        <a class="btn primary" href="https://github.com/beskvladimir-create/askbase/releases/download/v0.1.2/Askbase-0.1.2-macos-arm64.dmg">Download for macOS, 36 MB</a>
         <a class="btn" href="https://github.com/beskvladimir-create/askbase/releases">All releases</a>
       </div>
 
       <div class="callout">
-        <p><strong>Take 0.1.1, not 0.1.0.</strong> The button above gives you 0.1.1. Release 0.1.0, published on 23 October and superseded on 27 October, does not answer questions at all: the answer never reached the window from the thread computing it, so the clock ran and nothing arrived. It was a defect in the application, not in your database or your model. It is fixed, and it is left on the releases page rather than deleted, because withdrawing a bad release quietly is how nobody learns it was bad.</p>
-        <p>The disk image is not signed, so check it before you open it: <code>shasum -a 256 Askbase-0.1.1-macos-arm64.dmg</code> must print <code>4fe81fe133911482436f4ede8e122230951bac62de5593df0fb34933034656f7</code>.</p>
+        <p><strong>Take 0.1.2.</strong> The button above gives you 0.1.2, the first signed build. Release 0.1.0, published on 23 October and superseded on 27 October, does not answer questions at all: the answer never reached the window from the thread computing it, so the clock ran and nothing arrived. It was a defect in the application, not in your database or your model. It was fixed in 0.1.1. Both are left on the releases page rather than deleted, because withdrawing a bad release quietly is how nobody learns it was bad. Neither of them is signed, and neither will be.</p>
+        <p>Check the image before you open it: <code>shasum -a 256 Askbase-0.1.2-macos-arm64.dmg</code> must print <code>8e3a7f61e9361f8ee15caec319efe18b19817c75810325cd9c9946e6f6cfa57e</code>.</p>
       </div>
       <h2>Before it can answer anything</h2>
       <p>Askbase does not download a model and does not use a hosted one. It talks to a model already on your machine, over the loopback address, which is why it works with the network switched off. Install one with <a href="https://ollama.com">Ollama</a>:</p>
@@ -24,18 +24,20 @@
       <h2>Opening it the first time</h2>
       <ol>
         <li>Open the .dmg and drag <strong>Askbase</strong> into Applications.</li>
-        <li>Launch it. macOS says the developer cannot be verified and offers only <em>Done</em>. That is expected.</li>
-        <li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll to the Security section, and press <strong>Open Anyway</strong> next to the line about Askbase.</li>
-        <li>Launch it again and confirm. macOS remembers the decision; you will not be asked again.</li>
+        <li>Launch it. macOS reads the signature and the stapled ticket and opens the application. There is nothing to allow and no trip to System Settings.</li>
       </ol>
+      <p>If you would rather confirm that before you open anything, the system will tell you itself:</p>
+      <pre><code>spctl -a -vvv -t install Askbase-0.1.2-macos-arm64.dmg
+xcrun stapler validate Askbase-0.1.2-macos-arm64.dmg</code></pre>
+      <p>The first prints <code>accepted</code>, <code>source=Notarized Developer ID</code> and the signing identity, which is <code>Developer ID Application: Vladimir Beskorovainyi (93VF38C6GZ)</code>. The second prints that the ticket validated. Either of them failing on a file you downloaded means the file is not the one published here.</p>
 
       <div class="callout">
-        <p><strong>What that warning means, honestly.</strong> It does not mean macOS found anything wrong with the application. It means nobody has paid Apple to vouch for it: signing and notarisation require a developer account, and this build has neither. So the system cannot tell you who made it or that it has not been altered since, and it declines to assume.</p>
-        <p>You are entitled to be suspicious of that. The checkable answer is that the source is published: every line of what the application does to your database is in the <a href="https://github.com/beskvladimir-create/askbase">repository</a>, including the <a href="/read-only-access/">read-only enforcement</a> and the rule that refuses any connection beyond this machine. If you would rather not take the warning on faith, build it yourself from that source, below.</p>
+        <p><strong>What that signature means, and what it does not.</strong> It means the file was built by the holder of that certificate and has not been altered since. Notarisation means Apple scanned the build and found no known malware in it. Neither one says the code is sound, that it does what this site says, or that it leaves your data where it found it. A signed application can still be a bad application.</p>
+        <p>The checkable answer to that is the source: every line of what the application does to your database is in the <a href="https://github.com/beskvladimir-create/askbase">repository</a>, including the <a href="/read-only-access/">read-only enforcement</a> and the rule that refuses any connection beyond this machine. If you would rather trust nothing at all, build it yourself from that source, below.</p>
       </div>
 
-      <h2>Or run it from source, with no warning at all</h2>
-      <p>Four commands. You get the same application, built on your own machine, so there is nothing to trust and nothing to allow.</p>
+      <h2>Or run it from source, and trust nothing</h2>
+      <p>Four commands. You get the same application, built on your own machine, so there is no signature to take on faith.</p>
       <pre><code>git clone https://github.com/beskvladimir-create/askbase
 cd askbase/desktop
 uv venv &amp;&amp; uv pip install PySide6 sqlglot
@@ -66,8 +68,8 @@ echo "unpaid orders over 30 days" | askbase --db sales.sqlite --json | jq .sql</
         </tbody>
       </table></div>
 
-      <h2>When the warning will go away</h2>
-      <p>When the build is signed and notarised, which needs an Apple developer account. Until then this page will keep saying so rather than pretending the step does not exist. An Intel build and a Windows build are not available either; the application is written to be portable, but each platform needs its own packaging and its own signing.</p>
+      <h2>What is still missing</h2>
+      <p>An Intel build and a Windows build. The application is written to be portable, but each platform needs its own packaging and its own signing, and only the Apple Silicon build is packaged and signed today. The signing chain itself is in the repository, under <code>desktop/scripts/</code>, so a build you make yourself can be signed with your own certificate.</p>
     </div>
 
     <div class="related">

@@ -3,13 +3,13 @@
 A desktop application that answers questions about your own database in plain
 language, with the model running on your machine. Free, no account, no telemetry.
 
-**Status: 0.1.1 released for macOS on Apple Silicon.** The .dmg is on the
+**Status: 0.1.2 released for macOS on Apple Silicon.** The .dmg is on the
 [releases page](https://github.com/beskvladimir-create/askbase/releases).
 Release 0.1.0 is still listed and should not be used: it does not answer
 questions at all, because the answer never reached the window from the thread
-computing it. That is fixed in 0.1.1. The build is not signed with an Apple
-developer certificate, so macOS asks to allow it once and the SHA-256 in the
-release notes is worth checking. The application's own figure is published:
+computing it. That is fixed in 0.1.1. From 0.1.2 the build is signed with a
+Developer ID certificate and notarised by Apple, so macOS opens it without a
+warning; the SHA-256 is in the release notes and still worth checking. The application's own figure is published:
 57.5% execution accuracy on English questions and 48.6% on Russian, each with
 a 95% interval over tasks, on held-out set 2
 ([ranking](https://askbase.besk.tech/model-ranking/)). Set 2 is 288 tasks over
