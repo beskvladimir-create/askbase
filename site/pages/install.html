@@ -20,6 +20,16 @@
       <p>Askbase does not download a model and does not use a hosted one. It talks to a model already on your machine, over the loopback address, which is why it works with the network switched off. Install one with <a href="https://ollama.com">Ollama</a>:</p>
       <pre><code>ollama pull qwen2.5-coder:7b</code></pre>
       <p>About 4.7 GB on disk. The first question after a launch takes around a minute while the model loads into memory, and the ones after it take a few seconds.</p>
+      <div data-when="results">
+        <p>That is Qwen2.5-Coder-7B, and it is the default because of its size. The figure published on this site, {=qwen25-coder-14b|set2-app-en|ex_accuracy}% on held-out set 2, was measured with Qwen2.5-Coder-14B. In the same base configuration the 7B scores {=qwen25-coder-7b|set2-base-en|ex_accuracy}% against the 14B's {=qwen25-coder-14b|set2-base-en|ex_accuracy}%, so if you have 9.0 GB to spare, take the larger one instead:</p>
+        <pre><code>ollama pull qwen2.5-coder:14b</code></pre>
+        <p>The application uses whichever of them is installed, and the <a href="/model-ranking/">ranking page</a> has every model measured, including the specialised ones that did worse.</p>
+      </div>
+      <div data-when="pending">
+        <p>That is Qwen2.5-Coder-7B, and it is the default because of its size. The figure published on this site was measured with Qwen2.5-Coder-14B, which is 9.0 GB, so if you have the room, take the larger one instead:</p>
+        <pre><code>ollama pull qwen2.5-coder:14b</code></pre>
+        <p>The application uses whichever of them is installed, and the <a href="/model-ranking/">ranking page</a> has every model measured and says how.</p>
+      </div>
 
       <h2>Opening it the first time</h2>
       <ol>

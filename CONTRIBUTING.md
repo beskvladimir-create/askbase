@@ -25,7 +25,7 @@ cd desktop && uv venv && uv pip install PySide6 sqlglot pytest && cd ..
 To run the application you also need a model served locally:
 
 ```bash
-ollama pull hf.co/mradermacher/XiYanSQL-QwenCoder-7B-2504-GGUF:Q4_K_M
+ollama pull qwen2.5-coder:7b
 cd desktop && .venv/bin/python -m askbase
 ```
 

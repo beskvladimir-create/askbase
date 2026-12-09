@@ -11,8 +11,11 @@ computing it. That is fixed in 0.1.1. From 0.1.2 the build is signed with a
 Developer ID certificate and notarised by Apple, so macOS opens it without a
 warning; the SHA-256 is in the release notes and still worth checking. The application's own figure is published:
 57.5% execution accuracy on English questions and 48.6% on Russian, each with
-a 95% interval over tasks, on held-out set 2
-([ranking](https://askbase.besk.tech/model-ranking/)). Set 2 is 288 tasks over
+a 95% interval over tasks, on held-out set 2, measured with Qwen2.5-Coder-14B
+([ranking](https://askbase.besk.tech/model-ranking/)). The application works
+with whichever Qwen2.5-Coder is installed, and the 7B that the quick start
+pulls is smaller and weaker: in the same base configuration it scores 25.9%
+against the 14B's 36.8%. Set 2 is 288 tasks over
 six schemas, frozen with a SHA-256 per domain on 2 November 2026 and run once
 between 2 and 4 November. Its question wordings stay closed while the set is
 live, and the gold query, the prediction and the verdict for every task are in
@@ -80,7 +83,7 @@ the thresholds before the run.
 
 ```bash
 cd desktop && uv venv && uv pip install PySide6 sqlglot
-ollama pull hf.co/mradermacher/XiYanSQL-QwenCoder-7B-2504-GGUF:Q4_K_M
+ollama pull qwen2.5-coder:7b
 .venv/bin/python -m askbase
 ```
 
@@ -98,10 +101,10 @@ uv venv && uv pip install -e '.[dev]'
 
 # Download BIRD dev from https://bird-bench.github.io/ into data/bird/
 # then serve a model, for example with Ollama:
-ollama pull hf.co/mradermacher/XiYanSQL-QwenCoder-7B-2504-GGUF:Q4_K_M
-python scripts/run_bench.py --config configs/screen.yaml --model xiyan-7b-q4 \
+ollama pull qwen2.5-coder:7b
+python scripts/run_bench.py --config configs/screen.yaml --model qwen25-coder-7b \
     --stages base --sample 500
-python scripts/arm_report.py results/xiyan-7b-q4.base.jsonl
+python scripts/arm_report.py results/qwen25-coder-7b.base.jsonl
 ```
 
 `--sample` takes a deterministic random subset. `--limit` takes the first N in
