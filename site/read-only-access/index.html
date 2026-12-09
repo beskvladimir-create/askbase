@@ -118,7 +118,7 @@ FLUSH PRIVILEGES;
 
 ALTER USER 'askbase_ro'@'localhost'
   WITH MAX_QUERIES_PER_HOUR 2000 MAX_USER_CONNECTIONS 4;</code></pre>
-      <p>MySQL has no per-role statement timeout. Version 0.1.1 does not connect to MySQL at all, and the timeout the application enforces is a SQLite one, so until MySQL is supported this bound has to come from the server side. As with PostgreSQL, hide individual columns behind views rather than granting the underlying tables.</p>
+      <p>MySQL has no per-role statement timeout. Version 0.1.2 does not connect to MySQL at all, and the timeout the application enforces is a SQLite one, so until MySQL is supported this bound has to come from the server side. As with PostgreSQL, hide individual columns behind views rather than granting the underlying tables.</p>
 
       <h2>SQLite</h2>
       <p>SQLite has no users; permissions are the file's. Work from a copy rather than the live file, and take the copy in a way that cannot catch the database mid-write.</p>
