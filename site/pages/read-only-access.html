@@ -5,7 +5,7 @@
     <div class="eyebrow">For the database administrator</div>
     <h1>What Askbase runs against your database, and how to make sure it cannot run anything else</h1>
     <div class="prose">
-      <p class="lead">This page is written for whoever decides whether this software is allowed near a production database. It is not a sales page. The short version: create a role that can only read, give that role to Askbase, and treat everything the application does as a second line rather than the first.</p>
+      <p class="lead">This page is written for whoever decides whether this software is allowed near a production database. The short version: create a role that can only read, give that role to Askbase, and treat everything the application does as a second line of defence rather than the first.</p>
 
       <div class="stats">
         <div><b>1</b><span>statement per request, and it must be a SELECT. A second statement after a semicolon is rejected.</span></div>
@@ -17,7 +17,7 @@
       <p>Every generated statement is parsed before execution and runs only if it passes a whitelist. Anything not on the list is refused, shown to the user with the reason, and never sent to the database.</p>
       <ul>
         <li>Exactly one statement. A semicolon followed by a second statement is refused.</li>
-        <li><code>SELECT</code> only, a leading <code>WITH</code> is allowed.</li>
+        <li><code>SELECT</code> only, though a leading <code>WITH</code> is allowed.</li>
         <li>No <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>DROP</code>, <code>CREATE</code>, <code>ALTER</code>, <code>TRUNCATE</code>, <code>GRANT</code>.</li>
         <li>No transaction control, no <code>PRAGMA</code>, no administrative commands.</li>
         <li>No recursive <code>WITH</code>.</li>
@@ -27,8 +27,8 @@
       <p>On top of that, each query carries a timeout and a cap on the number of rows returned.</p>
 
       <h2>Why the application's own rules are not enough</h2>
-      <p>Because one layer is one layer. Pedro and co-authors showed at ICSE 2025 that on an unmodified agent framework an instruction injected through text obtains full read and write access, and that attempts to defend by rewording the prompt proved exceedingly fragile.</p>
-      <p>Separately, a read-only role does not prevent denial of service. In a vulnerability report against Langchain-Chatchat, a heavy recursive <code>WITH</code> exhausted resources while read-only mode was enabled. That is why recursive expressions are refused by the parser here, not by permissions.</p>
+      <p>Because one layer is one layer. Pedro and co-authors showed at ICSE 2025 that on an unmodified agent framework an instruction injected through text obtained full read and write access, and that defences built by rewording the prompt proved exceedingly fragile.</p>
+      <p>A read-only role also does not prevent denial of service. In a vulnerability report against Langchain-Chatchat, a heavy recursive <code>WITH</code> exhausted resources while read-only mode was enabled. That is why recursive expressions are refused by the parser here, not by permissions.</p>
       <div class="callout">
         <p>Permissions in the database and parsing in the application solve different problems. Use both. If a vendor tells you the model has been instructed not to misbehave, that is not a control.</p>
       </div>
@@ -44,7 +44,7 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO askbase_ro;
 
 ALTER DEFAULT PRIVILEGES IN SCHEMA public
   GRANT SELECT ON TABLES TO askbase_ro;</code></pre>
-      <p>Bound the resources on the role, so that a heavy query cannot affect anyone else.</p>
+      <p>Cap the resources the role can consume, so that a heavy query cannot affect anyone else.</p>
       <pre class="sql"><code>ALTER ROLE askbase_ro SET statement_timeout = '30s';
 ALTER ROLE askbase_ro SET idle_in_transaction_session_timeout = '60s';
 ALTER ROLE askbase_ro SET default_transaction_read_only = on;</code></pre>
@@ -62,7 +62,7 @@ FLUSH PRIVILEGES;
 
 ALTER USER 'askbase_ro'@'localhost'
   WITH MAX_QUERIES_PER_HOUR 2000 MAX_USER_CONNECTIONS 4;</code></pre>
-      <p>MySQL has no per-role statement timeout. Version 0.1.2 does not connect to MySQL at all, and the timeout the application enforces is a SQLite one, so until MySQL is supported this bound has to come from the server side. As with PostgreSQL, hide individual columns behind views rather than granting the underlying tables.</p>
+      <p>MySQL has no per-role statement timeout. Version 0.1.2 does not connect to MySQL at all, and the timeout the application enforces is a SQLite one, so until MySQL is supported that limit has to come from the server side. As with PostgreSQL, hide individual columns behind views rather than granting the underlying tables.</p>
 
       <h2>SQLite</h2>
       <p>SQLite has no users; permissions are the file's. Work from a copy rather than the live file, and take the copy in a way that cannot catch the database mid-write.</p>
@@ -70,18 +70,18 @@ ALTER USER 'askbase_ro'@'localhost'
 chmod 444 /path/to/analytics-ro.sqlite</code></pre>
 
       <div class="callout">
-        <p><strong>One thing "read-only" does not mean, said plainly.</strong> If the database is in WAL mode, which is the default for anything written by a modern application, opening it for reading creates two files next to it: a <code>-wal</code> and a <code>-shm</code>. They appear even when the database file itself is set read-only, they persist after the connection closes, and SQLite needs them to read a WAL database at all. Your data is not altered and nothing is written into the database, but the folder is not left untouched, and a person who reads "read-only" as "nothing is written" deserves to be told where that is not literally true.</p>
+        <p><strong>One thing &ldquo;read-only&rdquo; does not mean.</strong> If the database is in WAL mode, which is the default for anything written by a modern application, opening it for reading creates two files next to it: a <code>-wal</code> and a <code>-shm</code>. They appear even when the database file itself is set read-only, they persist after the connection closes, and SQLite needs them to read a WAL database at all. Your data is not altered and nothing is written into the database, but the folder is not left untouched, and so &ldquo;read-only&rdquo; does not mean &ldquo;nothing is written&rdquo; in the strictest sense.</p>
       </div>
       <h2>Four checks before you allow it</h2>
       <ol>
-        <li>Connect with the new role. On connect the application tries to create a table and requires that to fail; a database that accepts the write is not opened at all, with the reason on screen. It does not enumerate your grants, so check those on the server.</li>
+        <li>Connect with the new role. On connecting, the application tries to create a table and expects the attempt to fail. A database that accepts the write is not opened at all, and the reason appears on screen. It does not enumerate your grants, so check those on the server.</li>
         <li>Switch off the Wi-Fi and ask a question. The answer should still arrive.</li>
         <li>Open the journal from the settings screen and confirm it holds questions, statements and row counts, not result rows.</li>
         <li>From that role, try to create a table. It must fail on permissions.</li>
       </ol>
 
-      <h2>What we cannot do for you</h2>
-      <p>A read-only role does not limit which data a person may see. If someone must not see salaries, that restriction belongs in the permissions or in a view, not in the application. Askbase will honestly show everything the role can reach.</p>
+      <h2>What this cannot do for you</h2>
+      <p>A read-only role does not limit which data a person may see. If someone must not see salaries, that restriction belongs in the permissions or in a view, not in the application. Askbase will show everything the role can reach.</p>
     </div>
 
     <div class="related">

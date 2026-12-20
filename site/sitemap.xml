@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://askbase.besk.tech/</loc></url>
-  <url><loc>https://askbase.besk.tech/author/</loc></url>
-  <url><loc>https://askbase.besk.tech/comparison/</loc></url>
-  <url><loc>https://askbase.besk.tech/install/</loc></url>
-  <url><loc>https://askbase.besk.tech/model-ranking/</loc></url>
-  <url><loc>https://askbase.besk.tech/privacy/</loc></url>
-  <url><loc>https://askbase.besk.tech/read-only-access/</loc></url>
-  <url><loc>https://askbase.besk.tech/ru/</loc></url>
-  <url><loc>https://askbase.besk.tech/ru/avtor/</loc></url>
-  <url><loc>https://askbase.besk.tech/ru/dostup-tolko-chtenie/</loc></url>
-  <url><loc>https://askbase.besk.tech/ru/konfidentsialnost/</loc></url>
-  <url><loc>https://askbase.besk.tech/ru/kuda-uhodyat-dannye/</loc></url>
-  <url><loc>https://askbase.besk.tech/ru/reyting-modeley/</loc></url>
-  <url><loc>https://askbase.besk.tech/ru/sravnenie/</loc></url>
-  <url><loc>https://askbase.besk.tech/ru/ustanovka/</loc></url>
-  <url><loc>https://askbase.besk.tech/where-your-data-goes/</loc></url>
+  <url><loc>https://askbase.besk.tech/</loc><lastmod>2026-10-21</lastmod></url>
+  <url><loc>https://askbase.besk.tech/author/</loc><lastmod>2026-10-21</lastmod></url>
+  <url><loc>https://askbase.besk.tech/comparison/</loc><lastmod>2026-11-04</lastmod></url>
+  <url><loc>https://askbase.besk.tech/install/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://askbase.besk.tech/model-ranking/</loc><lastmod>2026-10-21</lastmod></url>
+  <url><loc>https://askbase.besk.tech/privacy/</loc><lastmod>2026-10-27</lastmod></url>
+  <url><loc>https://askbase.besk.tech/read-only-access/</loc><lastmod>2026-10-21</lastmod></url>
+  <url><loc>https://askbase.besk.tech/ru/</loc><lastmod>2026-10-21</lastmod></url>
+  <url><loc>https://askbase.besk.tech/ru/avtor/</loc><lastmod>2026-10-21</lastmod></url>
+  <url><loc>https://askbase.besk.tech/ru/dostup-tolko-chtenie/</loc><lastmod>2026-10-21</lastmod></url>
+  <url><loc>https://askbase.besk.tech/ru/konfidentsialnost/</loc><lastmod>2026-10-27</lastmod></url>
+  <url><loc>https://askbase.besk.tech/ru/kuda-uhodyat-dannye/</loc><lastmod>2026-10-21</lastmod></url>
+  <url><loc>https://askbase.besk.tech/ru/reyting-modeley/</loc><lastmod>2026-10-21</lastmod></url>
+  <url><loc>https://askbase.besk.tech/ru/sravnenie/</loc><lastmod>2026-11-04</lastmod></url>
+  <url><loc>https://askbase.besk.tech/ru/ustanovka/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://askbase.besk.tech/where-your-data-goes/</loc><lastmod>2026-10-21</lastmod></url>
 </urlset>

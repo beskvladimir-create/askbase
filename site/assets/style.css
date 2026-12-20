@@ -2,6 +2,22 @@
    Space Grotesk for Latin micro-labels and figures (it has no Cyrillic: Russian labels use Inter),
    hairline dividers, radii 8/12/14/20, 4px spacing grid. No colour accent. */
 
+/* Skip link: off screen until it takes focus, then it is the first thing a
+   keyboard reader can press. */
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--white);
+  color: var(--ground);
+  border-radius: 0 0 8px 0;
+  font-size: 14px;
+  text-decoration: none;
+}
+.skip:focus { left: 0; }
+
 :root {
   --ground: #0b1026;
   --card: #141b33;

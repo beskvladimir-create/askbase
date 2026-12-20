@@ -7,12 +7,12 @@
     <div class="sub">
       <div>
         <h1 class="rise d2">You know the question. The database has the answer. Askbase writes the SQL.</h1>
-        <p class="lead rise d2">For the person who owns the numbers but does not write SQL. Instead of sending the question to a developer and waiting, you get the table, the query behind it, and a sentence saying what was counted. The model is a file on your disk, so nothing leaves the computer. Free, no account.</p>
+        <p class="lead rise d2">For the person who owns the numbers but does not write SQL. Instead of sending the question to a developer and waiting, you get the table, the query behind it, and a sentence saying what was counted. The model is a file on your own disk, so nothing leaves your machine. Free, no account.</p>
         <div class="cta rise d3">
           <a class="btn primary" href="/install/">Download for macOS</a>
           <a class="btn" href="#how">See how it works</a>
         </div>
-        <div class="facts rise d3" data-when="results"><p><strong>Nobody else publishes a number.</strong> Not one of the eight tools I checked publishes an accuracy figure at all. This one does, and it is {=qwen25-coder-14b|set2-app-en|ex_accuracy}% with Qwen2.5-Coder-14B on a held-out set of my own, written to be hard, with the protocol fixed before the run and every prediction published. On the questions in it that hide nothing in the schema, {=qwen25-coder-14b|set2-app-en|by_trap.no_schema}%. <a href="/model-ranking/">How that was measured, and how to read it.</a></p></div>
+        <div class="facts rise d3" data-when="results"><p><strong>Nobody else publishes a number.</strong> None of the eight tools I checked publishes an execution accuracy on a public benchmark, measured under a stated protocol. This one is {=qwen25-coder-14b|set2-app-en|ex_accuracy}% with Qwen2.5-Coder-14B, on a held-out set of my own written to be hard, with the protocol fixed before the run and every prediction published. On the questions that hide nothing in the schema it is {=qwen25-coder-14b|set2-app-en|by_trap.no_schema}%. <a href="/model-ranking/">How that was measured, and how to read it.</a></p></div>
         <div class="facts rise d3" data-when="pending"><p><strong>Nobody else publishes a number.</strong> Not one of the eight tools I checked publishes an accuracy figure at all. <a href="/model-ranking/">This one publishes the protocol before the run.</a></p></div>
       </div>
       <div class="tilt rise d3"><!--ASK--></div>
@@ -31,7 +31,7 @@
       <li>
         <span class="micro">Primary</span>
         <h3>The analyst who does not write SQL</h3>
-        <p>You answer for the numbers in your area and know the subject better than anyone, but every query goes through a developer and comes back in an hour, or in a week. Marketing, finance, clinical administration, logistics, HR.</p>
+        <p>The numbers in your area are your responsibility and you know the subject better than anyone, but every query goes through a developer and comes back in an hour, or in a week. Marketing, finance, clinical administration, logistics, HR.</p>
       </li>
       <li>
         <span class="micro">Second</span>
@@ -41,7 +41,7 @@
       <li>
         <span class="micro">The gatekeeper</span>
         <h3>The DBA, and whoever signs off on security</h3>
-        <p>You ask the database nothing. You decide whether anyone may. There is a page for you on exactly what this runs against your data, and <a href="/read-only-access/">the SQL for a read-only role</a> to copy.</p>
+        <p>You ask the database nothing. You decide whether anyone may. There is a page setting out exactly what this runs against your data, with <a href="/read-only-access/">the SQL for a read-only role</a> ready to copy.</p>
       </li>
     </ul>
     <div class="note reveal d2"><p>Who it is not for: if you have no access to the database, Askbase will not help. It does not create access and it cannot ask on anyone else's behalf.</p></div>
@@ -54,7 +54,7 @@
       <div class="head reveal">
         <div class="eyebrow">What you can ask</div>
         <h2>Questions like these, in the words you already use</h2>
-        <p class="lead">No table names, no joins and no date functions. English and Russian both work, and the same question asked two ways should give the same answer.</p>
+        <p class="lead">No table names, no joins and no date functions. English and Russian both work. Whether two wordings of one question get one answer is measured rather than assumed, and the figure is on the <a href="/model-ranking/">ranking page</a>.</p>
       </div>
       <div class="reveal d1">
         <ul class="list">
@@ -64,7 +64,7 @@
           <li>Which orders have gone unpaid for more than thirty days</li>
           <li>How many patients were admitted to each department last quarter</li>
         </ul>
-        <div class="note"><p><strong>And what it will not do.</strong> It cannot answer what the database does not hold, so "why did sales fall" is out of reach. It does not forecast. It cannot change anything: the connection is opened read-only and a parser refuses every statement that is not a single SELECT.</p></div>
+        <div class="note"><p><strong>And what it will not do.</strong> It cannot answer what the database does not hold, so &ldquo;why did sales fall&rdquo; is out of reach. It does not forecast. It cannot change anything: the connection is opened read-only and a parser refuses every statement that is not a single SELECT.</p></div>
       </div>
     </div>
   </div>
@@ -75,7 +75,7 @@
     <div class="head reveal">
       <div class="eyebrow">Three steps</div>
       <h2>Connect a database, ask in words, read the answer</h2>
-      <p class="lead">There is nothing to model, nothing to configure and no query language to learn. One setup step comes first. The model is a 4.7 GB file you install once with <a href="/install/">Ollama</a>, and after that the first answer takes about a minute. That default is Qwen2.5-Coder-7B, chosen for its size. The figure above was measured with Qwen2.5-Coder-14B, which is 9.0 GB, and in the same base configuration the 7B scores {=qwen25-coder-7b|set2-base-en|ex_accuracy}% against the 14B's {=qwen25-coder-14b|set2-base-en|ex_accuracy}%. Install the larger one if you have the room.</p>
+      <p class="lead">There is nothing to model, nothing to configure and no query language to learn. There is one setup step. The model is a 4.7 GB file you install once with <a href="/install/">Ollama</a>, and after that the first answer takes about a minute. That default is Qwen2.5-Coder-7B, chosen because it is the smaller of the two. The figure above was measured with Qwen2.5-Coder-14B, which is 9.0 GB, and in the same base configuration the 7B scores {=qwen25-coder-7b|set2-base-en|ex_accuracy}% against the 14B's {=qwen25-coder-14b|set2-base-en|ex_accuracy}%. Install the larger one if you have the room.</p>
       <p class="lead">macOS 13 or later on Apple Silicon. It reads SQLite files. Nothing else is required and nothing reaches a network.</p>
     </div>
     <ol class="flow reveal d1">
@@ -106,7 +106,7 @@
       <div class="row"><div class="q">Where the model runs</div><div class="them" data-l="Typical tool">In the cloud. One vendor states on its own pricing page that running from your device does not mean the processing is offline.</div><div class="us" data-l="Askbase"><b>On your disk.</b> The application works with the Wi-Fi switched off.</div></div>
       <div class="row"><div class="q">What protects your database</div><div class="them" data-l="Typical tool">A read-only role, and instructions in the prompt. Published research shows prompt wording is not a safety measure.</div><div class="us" data-l="Askbase"><b>A read-only role, plus a parser.</b> One SELECT only, no recursive CTEs, a row limit and a timeout.</div></div>
       <div class="row"><div class="q">Whether you can check the answer</div><div class="them" data-l="Typical tool">A table, and usually the SQL.</div><div class="us" data-l="Askbase"><b>The table, the SQL, and the assumptions</b> in a plain sentence, including who was left out.</div></div>
-      <div class="row"><div class="q">What the accuracy is</div><div class="them" data-l="Typical tool">Not published on any public benchmark, for any of the eight tools I checked.</div><div class="us" data-l="Askbase"><b>{=qwen25-coder-14b|set2-app-en|ex_accuracy}%</b> with Qwen2.5-Coder-14B, on a set frozen before the run, with every prediction published. <a href="/model-ranking/">How it was measured</a>.</div></div>
+      <div class="row"><div class="q">What the accuracy is</div><div class="them" data-l="Typical tool">Not published on any public benchmark by any of the eight tools I checked.</div><div class="us" data-l="Askbase"><b>{=qwen25-coder-14b|set2-app-en|ex_accuracy}%</b> with Qwen2.5-Coder-14B, on a set frozen before the run, with every prediction published. <a href="/model-ranking/">How it was measured</a>.</div></div>
       </div>
       <div class="links"><a class="btn small" href="/comparison/">See every tool compared</a><a class="btn small" href="/author/">Why trust the measurement</a></div>
   </div>
@@ -116,7 +116,7 @@
   <div class="wrap">
     <div class="head reveal">
       <div class="eyebrow">Status</div>
-      <h2>In development, and this page says so</h2>
+      <h2>In development</h2>
       <p class="lead">Askbase is being built in the open. Version 0.1.2 runs on macOS today, against SQLite files, with the model on your own disk. It is signed with a Developer ID certificate and notarised by Apple, so the system opens it without a prompt; the <a href="/install/">install page</a> says what that signature does and does not vouch for.</p>
       <p><em class="p">A number without a protocol is an advertisement.</em></p>
       <div class="links">

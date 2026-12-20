@@ -6,16 +6,16 @@
     <h1>Where each of these tools sends your schema</h1>
     <!--byline-->
     <div class="prose">
-      <p class="lead">Eight tools are commonly recommended for asking a database questions in plain language, and Askbase is the ninth row below. I checked each one against its own repository, licence file and pricing page rather than against a review. Here is what that turned up.</p>
+      <p class="lead">Eight tools are commonly recommended for asking a database questions in plain language, and Askbase is the ninth entry in the table below. I checked each one against its own repository, licence file and pricing page rather than against a review. Here is what that turned up.</p>
 
       <div class="stats">
-        <div><b>2</b><span>projects are no longer maintained: Vanna was archived on 2 February 2026 with 23,804 stars, Dataherald has had no commit on its default branch since 11 July 2024</span></div>
+        <div><b>2</b><span>projects are no longer maintained: Vanna was archived on 2 February 2026 with 23,804 stars; Dataherald has had no commit on its default branch since 11 July 2024</span></div>
         <div><b>1</b><span>has changed away from an open licence: Chat2DB from version 5.3.0 forbids providing the software to anyone outside your own organisation without written authorisation</span></div>
         <div><b>0</b><span>of the eight publish an execution accuracy on a public benchmark measured under a stated protocol</span></div>
       </div>
 
       <h2>What each tool is, on the record</h2>
-      <p>Licences and commit dates come from the GitHub API on 4 November 2026. The date is the last commit on the default branch, which can be older than the last push to the repository. Prices come from the vendor&rsquo;s own pricing page on the same day. Accuracy is listed only where the project publishes a figure on a public benchmark under a stated protocol.</p>
+      <p>Licences and commit dates were read from the GitHub API on 4 November 2026. The date is the last commit on the default branch, which can be older than the last push to the repository. Prices were read from the vendor&rsquo;s own pricing page on the same day. Accuracy is listed only where the project publishes a figure on a public benchmark under a stated protocol.</p>
 
       <div class="table-wrap"><table>
         <thead>
@@ -97,19 +97,19 @@
       <h2>The distinction the table is built around</h2>
       <p>A desktop application is not the same thing as a local model, and the difference decides whether a regulated organisation may use the tool at all.</p>
       <p>AskYourDatabase is the closest product to Askbase in form. It installs on the desktop, connects to PostgreSQL, MySQL, SQL Server, MongoDB and BigQuery, and returns a table, a chart and an explanation. Its Desktop Ultimate seat includes unlimited use of Claude Sonnet 5, Claude Haiku 4.5 and GPT-4.1, which means the model is a cloud service. The vendor states the position plainly on its own pricing page: desktop connections run from your device, and that does not mean the AI processing is offline. A local model is available in the enterprise tier, priced on request, with hosting and maintenance on top.</p>
-      <p>DataLine reaches privacy from the other direction. It stores everything on the device and, by default, hides the data from the language model it calls. The schema and the question still leave the machine, and the README notes that the hiding can be switched off. It is also licensed GPL-3.0, which is a copyleft licence, and its README currently asks for maintainers.</p>
-      <p><em class="p">Asking a question is not the same as sending the question.</em> That is the whole of the distinction, and it is the reason the right-hand column of the table exists.</p>
+      <p>DataLine approaches privacy from the other direction. It stores everything on the device and, by default, hides the data from the language model it calls. The schema and the question still leave the machine, and the README notes that the hiding can be switched off. It is also licensed under GPL-3.0, which is a copyleft licence, and its README currently asks for maintainers.</p>
+      <p><em class="p">Asking a question is not the same as sending the question.</em> That is the whole of the distinction, and it is why the table has a column for where the model runs.</p>
 
       <h2>Two licence facts worth knowing before you build on something</h2>
-      <p>Chat2DB is widely described as open source. For version 5.3.0 and later this is no longer accurate. Its licence is a modified Apache 2.0 with additional conditions: personal use, academic and non-profit self-hosting, and internal use within your own organisation are permitted, while providing an external product or service, managed delivery for an outside party, distributing binaries to an outside party, embedding it in a product, and white-label or OEM delivery each require written authorisation. Releases before 5.3.0 remain under plain Apache 2.0.</p>
+      <p>Chat2DB is widely described as open source. For version 5.3.0 and later this is no longer accurate. Its licence is a modified Apache 2.0 with additional conditions. Personal use, academic and non-profit self-hosting, and internal use within your own organisation are permitted. Written authorisation is required to provide an external product or service, to run it as managed delivery for an outside party, to distribute binaries to an outside party, to embed it in a product, and for white-label or OEM delivery. Releases before 5.3.0 remain under plain Apache 2.0.</p>
       <p>WrenAI is multi-licensed by path. The core, SDK, skills and examples are Apache-2.0 and the documentation is CC BY 4.0. The repository also ships the text of AGPL-3.0 in advance, for modules that do not exist yet, and states that the licence table will be updated when they appear. The names and logos are trademarks and are not covered by any of those licences.</p>
 
       <h2>The column that is empty for everyone</h2>
       <p>I could not find a published execution accuracy on a public benchmark, measured under a stated protocol, for any of the eight tools above. Several publish demonstrations. Several are built on models whose authors publish benchmark figures, which is a different claim: a figure for a model is not a figure for the tool wrapped around it.</p>
-      <p>Askbase fills it. The protocol was fixed in advance, the questions were frozen with a SHA-256 digest before any tool ran on them, and the figures on this site are substituted from the results files by the build rather than typed into the page. The figure is not flattering and the <a href="/model-ranking/">ranking page</a> says why: the set was written to find the places where a model is confidently wrong. Every prediction behind it is published, the wrong ones included.</p>
+      <p>Askbase fills it. The protocol was fixed in advance, the questions were frozen with a SHA-256 digest before any tool ran on them, and the build substitutes the figures on this site from the results files rather than anyone typing them into the page. The figure is not flattering and the <a href="/model-ranking/">ranking page</a> says why: the set was written to find the places where a model is confidently wrong. Every prediction behind it is published, the wrong ones included.</p>
 
       <div class="callout">
-        <p><strong>Why a frozen set, rather than a public benchmark alone.</strong> Jin, Choi, Zhu and Kang, writing in <a href="https://doi.org/10.14778/3796195.3796206">PVLDB 19(5)</a>, found annotation errors in 52.8% of BIRD Mini-Dev problems and 62.8% of the Spider 2.0-Snow problems with open gold queries. Correcting them moved leading systems by up to 19 points and by as much as nine places, five on average in the ranking. An absolute score on a public benchmark is therefore not a promise about anyone&rsquo;s data, including ours.</p>
+        <p><strong>Why a frozen set, rather than a public benchmark alone.</strong> Jin, Choi, Zhu and Kang, writing in <a href="https://doi.org/10.14778/3796195.3796206">PVLDB 19(5)</a>, found annotation errors in 52.8% of BIRD Mini-Dev problems and 62.8% of the Spider 2.0-Snow problems with open gold queries. Correcting them moved leading systems by up to 19 points, and by as much as nine places in the ranking, five on average. An absolute score on a public benchmark is therefore not a promise about anyone&rsquo;s data, mine included.</p>
       </div>
 
       <h2>How to check this page</h2>

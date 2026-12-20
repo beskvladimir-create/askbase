@@ -30,15 +30,18 @@ gtag('config','G-WP6XGLYB21');
 <meta property="og:description" content="A desktop application that answers questions about your own database. The model runs on your machine, so the question and the data never leave it.">
 <meta property="og:url" content="https://askbase.besk.tech/">
 <meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:image" content="https://askbase.besk.tech/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Askbase: a question in plain words, the table it returned and the SQL behind it">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Askbase: ask your database in plain words", "description": "A desktop application that answers questions about your own database. The model runs on your machine, so the question and the data never leave it.", "inLanguage": "en", "url": "https://askbase.besk.tech/", "isPartOf": {"@type": "WebSite", "name": "Askbase", "url": "https://askbase.besk.tech/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Askbase: ask your database in plain words", "description": "A desktop application that answers questions about your own database. The model runs on your machine, so the question and the data never leave it.", "inLanguage": "en", "url": "https://askbase.besk.tech/", "isPartOf": {"@type": "WebSite", "name": "Askbase", "url": "https://askbase.besk.tech/"}, "datePublished": "2026-10-21", "dateModified": "2026-10-21"}</script>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <nav class="nav" aria-label="Main navigation">
   <a class="brand" href="/" aria-label="Askbase, home">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="#fff" stroke-opacity=".5"/><path d="M6.8 9.2h7.2" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M6.8 12.5h10.4" stroke="#fff" stroke-opacity=".7" stroke-width="1.7" stroke-linecap="round"/><path d="M6.8 15.8h4.8" stroke="#fff" stroke-opacity=".4" stroke-width="1.7" stroke-linecap="round"/><rect x="15.6" y="7.6" width="1.6" height="3.2" rx=".8" fill="#fff"/></svg>
@@ -55,7 +58,7 @@ gtag('config','G-WP6XGLYB21');
     <a class="btn primary small" href="/install/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8C7 7.3 5.6 8.2 4.8 9.6c-1.6 2.8-.4 6.9 1.1 9.1.8 1.1 1.7 2.3 2.8 2.3 1.1-.1 1.6-.7 2.9-.7s1.8.7 3 .7 2-1.1 2.7-2.2c.9-1.3 1.2-2.5 1.2-2.6 0 0-2.3-.9-2.3-3.6zM14.2 5.6c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.3z"/></svg>Download</a>
   </div>
 </nav>
-<section class="open">
+<main id="content"><section class="open">
   <canvas id="stars" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="eyebrow rise">Askbase for macOS</div>
@@ -63,12 +66,12 @@ gtag('config','G-WP6XGLYB21');
     <div class="sub">
       <div>
         <h1 class="rise d2">You know the question. The database has the answer. Askbase writes the SQL.</h1>
-        <p class="lead rise d2">For the person who owns the numbers but does not write SQL. Instead of sending the question to a developer and waiting, you get the table, the query behind it, and a sentence saying what was counted. The model is a file on your disk, so nothing leaves the computer. Free, no account.</p>
+        <p class="lead rise d2">For the person who owns the numbers but does not write SQL. Instead of sending the question to a developer and waiting, you get the table, the query behind it, and a sentence saying what was counted. The model is a file on your own disk, so nothing leaves your machine. Free, no account.</p>
         <div class="cta rise d3">
           <a class="btn primary" href="/install/">Download for macOS</a>
           <a class="btn" href="#how">See how it works</a>
         </div>
-        <div class="facts rise d3" data-when="results"><p><strong>Nobody else publishes a number.</strong> Not one of the eight tools I checked publishes an accuracy figure at all. This one does, and it is 57.5% with Qwen2.5-Coder-14B on a held-out set of my own, written to be hard, with the protocol fixed before the run and every prediction published. On the questions in it that hide nothing in the schema, 83.3%. <a href="/model-ranking/">How that was measured, and how to read it.</a></p></div>
+        <div class="facts rise d3" data-when="results"><p><strong>Nobody else publishes a number.</strong> None of the eight tools I checked publishes an execution accuracy on a public benchmark, measured under a stated protocol. This one is 57.5% with Qwen2.5-Coder-14B, on a held-out set of my own written to be hard, with the protocol fixed before the run and every prediction published. On the questions that hide nothing in the schema it is 83.3%. <a href="/model-ranking/">How that was measured, and how to read it.</a></p></div>
         
       </div>
       <div class="tilt rise d3"><figure class="ask" tabindex="0" aria-label="How Askbase answers a question">
@@ -85,7 +88,7 @@ gtag('config','G-WP6XGLYB21');
     </div>
     <div class="pane">
       <p class="plabel">Answer</p>
-      <table><thead><tr><th>Region</th><th class="num">Customers</th></tr></thead>
+      <table><thead><tr><th scope="col">Region</th><th scope="col" class="num">Customers</th></tr></thead>
       <tbody><tr><td>Manchester</td><td class="num">412</td></tr><tr><td>Leeds</td><td class="num">188</td></tr><tr><td>Bristol</td><td class="num">94</td></tr><tr><td>Cardiff</td><td class="num">71</td></tr></tbody></table>
       <p class="said"><b>What it counted.</b> Customers whose registration date falls in September 2026, grouped by region. Customers with no region are not in the answer.</p>
     </div>
@@ -109,7 +112,7 @@ gtag('config','G-WP6XGLYB21');
       <li>
         <span class="micro">Primary</span>
         <h3>The analyst who does not write SQL</h3>
-        <p>You answer for the numbers in your area and know the subject better than anyone, but every query goes through a developer and comes back in an hour, or in a week. Marketing, finance, clinical administration, logistics, HR.</p>
+        <p>The numbers in your area are your responsibility and you know the subject better than anyone, but every query goes through a developer and comes back in an hour, or in a week. Marketing, finance, clinical administration, logistics, HR.</p>
       </li>
       <li>
         <span class="micro">Second</span>
@@ -119,7 +122,7 @@ gtag('config','G-WP6XGLYB21');
       <li>
         <span class="micro">The gatekeeper</span>
         <h3>The DBA, and whoever signs off on security</h3>
-        <p>You ask the database nothing. You decide whether anyone may. There is a page for you on exactly what this runs against your data, and <a href="/read-only-access/">the SQL for a read-only role</a> to copy.</p>
+        <p>You ask the database nothing. You decide whether anyone may. There is a page setting out exactly what this runs against your data, with <a href="/read-only-access/">the SQL for a read-only role</a> ready to copy.</p>
       </li>
     </ul>
     <div class="note reveal d2"><p>Who it is not for: if you have no access to the database, Askbase will not help. It does not create access and it cannot ask on anyone else's behalf.</p></div>
@@ -132,7 +135,7 @@ gtag('config','G-WP6XGLYB21');
       <div class="head reveal">
         <div class="eyebrow">What you can ask</div>
         <h2>Questions like these, in the words you already use</h2>
-        <p class="lead">No table names, no joins and no date functions. English and Russian both work, and the same question asked two ways should give the same answer.</p>
+        <p class="lead">No table names, no joins and no date functions. English and Russian both work. Whether two wordings of one question get one answer is measured rather than assumed, and the figure is on the <a href="/model-ranking/">ranking page</a>.</p>
       </div>
       <div class="reveal d1">
         <ul class="list">
@@ -142,7 +145,7 @@ gtag('config','G-WP6XGLYB21');
           <li>Which orders have gone unpaid for more than thirty days</li>
           <li>How many patients were admitted to each department last quarter</li>
         </ul>
-        <div class="note"><p><strong>And what it will not do.</strong> It cannot answer what the database does not hold, so "why did sales fall" is out of reach. It does not forecast. It cannot change anything: the connection is opened read-only and a parser refuses every statement that is not a single SELECT.</p></div>
+        <div class="note"><p><strong>And what it will not do.</strong> It cannot answer what the database does not hold, so &ldquo;why did sales fall&rdquo; is out of reach. It does not forecast. It cannot change anything: the connection is opened read-only and a parser refuses every statement that is not a single SELECT.</p></div>
       </div>
     </div>
   </div>
@@ -153,7 +156,7 @@ gtag('config','G-WP6XGLYB21');
     <div class="head reveal">
       <div class="eyebrow">Three steps</div>
       <h2>Connect a database, ask in words, read the answer</h2>
-      <p class="lead">There is nothing to model, nothing to configure and no query language to learn. One setup step comes first. The model is a 4.7 GB file you install once with <a href="/install/">Ollama</a>, and after that the first answer takes about a minute. That default is Qwen2.5-Coder-7B, chosen for its size. The figure above was measured with Qwen2.5-Coder-14B, which is 9.0 GB, and in the same base configuration the 7B scores 25.9% against the 14B's 36.8%. Install the larger one if you have the room.</p>
+      <p class="lead">There is nothing to model, nothing to configure and no query language to learn. There is one setup step. The model is a 4.7 GB file you install once with <a href="/install/">Ollama</a>, and after that the first answer takes about a minute. That default is Qwen2.5-Coder-7B, chosen because it is the smaller of the two. The figure above was measured with Qwen2.5-Coder-14B, which is 9.0 GB, and in the same base configuration the 7B scores 25.9% against the 14B's 36.8%. Install the larger one if you have the room.</p>
       <p class="lead">macOS 13 or later on Apple Silicon. It reads SQLite files. Nothing else is required and nothing reaches a network.</p>
     </div>
     <ol class="flow reveal d1">
@@ -184,7 +187,7 @@ gtag('config','G-WP6XGLYB21');
       <div class="row"><div class="q">Where the model runs</div><div class="them" data-l="Typical tool">In the cloud. One vendor states on its own pricing page that running from your device does not mean the processing is offline.</div><div class="us" data-l="Askbase"><b>On your disk.</b> The application works with the Wi-Fi switched off.</div></div>
       <div class="row"><div class="q">What protects your database</div><div class="them" data-l="Typical tool">A read-only role, and instructions in the prompt. Published research shows prompt wording is not a safety measure.</div><div class="us" data-l="Askbase"><b>A read-only role, plus a parser.</b> One SELECT only, no recursive CTEs, a row limit and a timeout.</div></div>
       <div class="row"><div class="q">Whether you can check the answer</div><div class="them" data-l="Typical tool">A table, and usually the SQL.</div><div class="us" data-l="Askbase"><b>The table, the SQL, and the assumptions</b> in a plain sentence, including who was left out.</div></div>
-      <div class="row"><div class="q">What the accuracy is</div><div class="them" data-l="Typical tool">Not published on any public benchmark, for any of the eight tools I checked.</div><div class="us" data-l="Askbase"><b>57.5%</b> with Qwen2.5-Coder-14B, on a set frozen before the run, with every prediction published. <a href="/model-ranking/">How it was measured</a>.</div></div>
+      <div class="row"><div class="q">What the accuracy is</div><div class="them" data-l="Typical tool">Not published on any public benchmark by any of the eight tools I checked.</div><div class="us" data-l="Askbase"><b>57.5%</b> with Qwen2.5-Coder-14B, on a set frozen before the run, with every prediction published. <a href="/model-ranking/">How it was measured</a>.</div></div>
       </div>
       <div class="links"><a class="btn small" href="/comparison/">See every tool compared</a><a class="btn small" href="/author/">Why trust the measurement</a></div>
   </div>
@@ -194,7 +197,7 @@ gtag('config','G-WP6XGLYB21');
   <div class="wrap">
     <div class="head reveal">
       <div class="eyebrow">Status</div>
-      <h2>In development, and this page says so</h2>
+      <h2>In development</h2>
       <p class="lead">Askbase is being built in the open. Version 0.1.2 runs on macOS today, against SQLite files, with the model on your own disk. It is signed with a Developer ID certificate and notarised by Apple, so the system opens it without a prompt; the <a href="/install/">install page</a> says what that signature does and does not vouch for.</p>
       <p><em class="p">A number without a protocol is an advertisement.</em></p>
       <div class="links">
@@ -203,7 +206,7 @@ gtag('config','G-WP6XGLYB21');
     </div>
   </div>
 </section>
-
+</main>
 <footer>
   <div class="wrap">
     <span>Vladimir Beskorovainyi, Besk Tech (<a href="https://besk.tech">besk.tech</a>)</span>

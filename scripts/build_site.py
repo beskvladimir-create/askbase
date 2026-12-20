@@ -23,6 +23,7 @@ carries its source link inline.
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import pathlib
@@ -77,38 +78,44 @@ ROUTES: dict[str, Route] = {
     ),
     "install": Route(
         "install", "en",
-        "Askbase: install",
-        "Download for macOS, and how to let the system open an unsigned build.",
+        "Askbase: install on macOS, signed and notarised",
+        "Download the signed and notarised build for macOS on Apple Silicon, "
+        "check the disk image yourself, and install the local model it answers with.",
         twin="ru-ustanovka", signed=False,
     ),
     "ru-ustanovka": Route(
         "ru/ustanovka", "ru",
-        "Askbase: установка",
-        "Скачать для macOS и как разрешить системе открыть неподписанную сборку.",
+        "Askbase: установка на macOS, подпись и нотаризация",
+        "Скачайте подписанную и нотаризованную сборку для macOS на Apple Silicon, "
+        "проверьте образ сами и поставьте локальную модель, которой он отвечает.",
         twin="install", signed=False,
     ),
     "model-ranking": Route(
         "model-ranking", "en",
-        "Askbase: open model ranking",
-        "Open text-to-SQL models measured under one protocol, published before the run.",
+        "Askbase: open text-to-SQL model ranking",
+        "Six open text-to-SQL models measured under one protocol, published before the "
+        "run, on a held-out set frozen with a digest. Every prediction is published.",
         twin="ru-reyting",
     ),
     "ru-reyting": Route(
         "ru/reyting-modeley", "ru",
-        "Askbase: открытый рейтинг моделей",
-        "Открытые модели text-to-SQL, измеренные по одному протоколу, опубликованному до прогона.",
+        "Askbase: открытый рейтинг моделей text-to-SQL",
+        "Шесть открытых моделей text-to-SQL, измеренных по одному протоколу, который "
+        "опубликован до прогона, на отложенном наборе с замороженным хешем.",
         twin="model-ranking",
     ),
     "read-only-access": Route(
         "read-only-access", "en",
         "Askbase: read-only access",
-        "What Askbase runs against your database, and the SQL to create a role that cannot do anything else.",
+        "Every statement Askbase runs against your database, and ready SQL for a "
+        "read-only role in PostgreSQL and MySQL that cannot do anything else.",
         twin="ru-dostup", signed=False,
     ),
     "ru-dostup": Route(
         "ru/dostup-tolko-chtenie", "ru",
         "Askbase: доступ только на чтение",
-        "Что Askbase выполняет в вашей базе и готовый SQL для роли, которая больше ничего не умеет.",
+        "Какие запросы Askbase выполняет в вашей базе и готовый SQL для роли только "
+        "на чтение в PostgreSQL и MySQL, которая больше ничего не умеет.",
         twin="read-only-access", signed=False,
     ),
     "notfound": Route(
@@ -121,38 +128,44 @@ ROUTES: dict[str, Route] = {
     ),
     "comparison": Route(
         "comparison", "en",
-        "Askbase: how it compares",
-        "What the existing text-to-SQL tools do, under which licence, and where the model runs.",
+        "Askbase compared with other text-to-SQL tools",
+        "What the existing text-to-SQL tools do, under which licence, and where the "
+        "model runs. Eight products checked against their own documentation.",
         twin="ru-sravnenie",
     ),
     "where-your-data-goes": Route(
         "where-your-data-goes", "en",
         "Askbase: where your data goes",
-        "Which products process your schema and questions off your machine, and which do not.",
+        "Which products send your schema and your questions off your machine and "
+        "which do not, product by product, including what I could not confirm.",
         twin="ru-kuda-uhodyat-dannye",
     ),
     "author": Route(
         "author", "en",
-        "Askbase: author",
-        "Vladimir Beskorovainyi, Besk Tech. Publications and benchmarks.",
+        "Askbase: author, Vladimir Beskorovainyi",
+        "Vladimir Beskorovainyi, Besk Tech. Who built Askbase, the benchmark it grew "
+        "from, and the papers and datasets behind the figures on this site.",
         twin="ru-avtor",
     ),
     "ru-sravnenie": Route(
         "ru/sravnenie", "ru",
-        "Askbase: сравнение",
-        "Что умеют существующие инструменты text-to-SQL, под какой лицензией и где работает модель.",
+        "Askbase в сравнении с другими инструментами text-to-SQL",
+        "Что умеют существующие инструменты text-to-SQL, под какой лицензией и где "
+        "работает модель. Восемь продуктов сверены с их собственной документацией.",
         twin="comparison",
     ),
     "ru-kuda-uhodyat-dannye": Route(
         "ru/kuda-uhodyat-dannye", "ru",
         "Askbase: куда уходят данные",
-        "Какие продукты обрабатывают вашу схему и вопросы вне вашей машины, а какие нет.",
+        "Какие продукты отправляют вашу схему и ваши вопросы за пределы компьютера, "
+        "а какие нет, продукт за продуктом, включая то, что проверить не удалось.",
         twin="where-your-data-goes",
     ),
     "ru-avtor": Route(
         "ru/avtor", "ru",
-        "Askbase: автор",
-        "Владимир Бескоровайный, Besk Tech. Публикации и бенчмарки.",
+        "Askbase: автор, Владимир Бескоровайный",
+        "Владимир Бескоровайный, Besk Tech. Кто сделал Askbase, из какого бенчмарка он "
+        "вырос, какие статьи и наборы данных стоят за числами на этом сайте.",
         twin="author",
     ),
     # Not signed with the article byline: a privacy notice is a statement by
@@ -160,16 +173,16 @@ ROUTES: dict[str, Route] = {
     # rather than an undertaking.
     "privacy": Route(
         "privacy", "en",
-        "Askbase: privacy notice",
-        "What the application and this site record, where it is kept, "
-        "and how to have it removed.",
+        "Askbase: privacy notice and what is recorded",
+        "The application sends nothing anywhere. This site measures visits only after "
+        "you agree. What is written where, who holds it, and how to have it removed.",
         twin="ru-konfidentsialnost", signed=False,
     ),
     "ru-konfidentsialnost": Route(
         "ru/konfidentsialnost", "ru",
-        "Askbase: уведомление о приватности",
-        "Что записывает приложение и этот сайт, где это лежит "
-        "и как это удалить.",
+        "Askbase: уведомление о приватности и что записывается",
+        "Приложение не отправляет ничего никуда. Сайт считает посещения только после "
+        "вашего согласия. Что где записано, у кого лежит и как это удалить.",
         twin="privacy", signed=False,
     ),
 }
@@ -299,8 +312,19 @@ def dig(summary: dict | None, metric: str):
 
 
 def resolve(body: str, results: dict, page: str) -> str:
-    """Replace every {=model|set|metric} with its measured value, or fail."""
+    """Replace every {=model|set|metric} with its measured value, or fail.
+
+    The separator follows the language of the page. Russian writes 57,5 and
+    the substitution wrote 57.5, so a Russian page carried hand-typed figures
+    with a comma next to substituted ones with a full stop, in the same
+    sentence. A reader sees sloppiness; the figures are the same.
+    """
     missing: list[str] = []
+    route = ROUTES.get(page)
+    comma = bool(route and route.lang == "ru")
+
+    def localise(s: str) -> str:
+        return s.replace(".", ",") if comma else s
 
     def one(m: re.Match) -> str:
         model, dataset, metric = (g.strip() for g in m.groups())
@@ -317,8 +341,8 @@ def resolve(body: str, results: dict, page: str) -> str:
                 metric.startswith(("ex", "by_trap."))
                 or metric.endswith("_share")
                 or metric == "wording_agreement"):
-            return f"{value * 100:.1f}"
-        return str(value)
+            return localise(f"{value * 100:.1f}")
+        return localise(str(value)) if isinstance(value, float) else str(value)
 
     text = REF.sub(one, body)
     if missing:
@@ -354,6 +378,30 @@ gtag('config','{GA_ID}');
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>"""
 
 
+def table_scopes(body: str) -> str:
+    """Give every table header cell a scope, unless it already has one.
+
+    Seven of the twenty-seven header cells on the site had one, and the rest
+    left a screen reader to guess which header belongs to a cell. It is done
+    here rather than in the page sources because it is mechanical: a header
+    inside thead labels a column, one that opens a row in tbody labels that
+    row, and a rule applied in one place cannot be forgotten on the next
+    table somebody writes.
+    """
+    def mark(fragment: str, scope: str) -> str:
+        return re.sub(r"<th(?![^>]*\bscope=)", f'<th scope="{scope}"', fragment)
+
+    def in_thead(m: re.Match) -> str:
+        return m.group(1) + mark(m.group(2), "col") + m.group(3)
+
+    body = re.sub(r"(<thead[^>]*>)(.*?)(</thead>)", in_thead, body, flags=re.S)
+
+    def in_tbody(m: re.Match) -> str:
+        return m.group(1) + mark(m.group(2), "row") + m.group(3)
+
+    return re.sub(r"(<tbody[^>]*>)(.*?)(</tbody>)", in_tbody, body, flags=re.S)
+
+
 def url_of(route: Route) -> str:
     """Site path for a route, with the leading and trailing slash.
 
@@ -363,8 +411,30 @@ def url_of(route: Route) -> str:
     return f"/{route.path}/" if route.path else "/"
 
 
-def head(route: Route) -> str:
+CRUMB_LAST = re.compile(r'<nav class="crumbs"[^>]*>.*?</a>\s*/\s*([^<]+?)\s*</nav>', re.S)
+META_COMMENT = re.compile(r"^<!--meta\s*(\{.*?\})\s*-->", re.S)
+
+
+def page_meta(body: str) -> dict:
+    """The page's own meta comment, as a dict.
+
+    It was parsed only by the tests, so the dates sitting in every page file
+    reached neither the page nor the sitemap. A reader and a crawler both
+    benefit from knowing when a page was last checked, and the date is already
+    written down.
+    """
+    m = META_COMMENT.match(body)
+    if not m:
+        return {}
+    try:
+        return json.loads(m.group(1))
+    except json.JSONDecodeError:
+        return {}
+
+
+def head(route: Route, meta: dict | None = None, body: str = "") -> str:
     lang, title, desc = route.lang, route.title, route.desc
+    meta = meta or {}
     # The canonical guarded the empty path and the two alternates did not, so
     # both home pages declared their alternate and x-default at
     # https://askbase.besk.tech// , a URL that is not the canonical one and not
@@ -385,8 +455,44 @@ def head(route: Route) -> str:
         "url": url,
         "isPartOf": {"@type": "WebSite", "name": "Askbase", "url": f"{BASE}/"},
     }
+    published, checked = meta.get("published"), meta.get("checked")
+    if published:
+        schema["datePublished"] = published
+    # A page without its own check date was last touched when it was written.
+    if checked or published:
+        schema["dateModified"] = checked or published
+
+    # The breadcrumb is on the page already, in nav.crumbs. Declaring it lets a
+    # search result show the trail instead of the bare URL, and the label comes
+    # from the visible one so the two cannot drift apart.
+    blocks = [schema]
+    crumb = CRUMB_LAST.search(body)
+    if crumb:
+        home = ROUTES["index" if lang == PRIMARY_LANG else "ru-index"]
+        blocks.append({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Askbase",
+                 "item": f"{BASE}{url_of(home)}"},
+                {"@type": "ListItem", "position": 2,
+                 "name": html.unescape(crumb.group(1)), "item": url},
+            ],
+        })
+    ld = "\n".join(
+        f'<script type="application/ld+json">{json.dumps(b, ensure_ascii=False)}</script>'
+        for b in blocks
+    )
+
+    # The not-found page is a real file at a real path, so without this it is
+    # indexable: a crawler that follows a stale link lands on /404/ and may
+    # keep it. It stays crawlable, because the links on it are the way out.
+    robots = ('<meta name="robots" content="noindex, follow">\n'
+              if route.path.endswith("404") else "")
     locale = "ru_RU" if lang == "ru" else "en_GB"
     card = "og-ru.png" if lang == "ru" else "og.png"
+    alt_locale = "en_GB" if lang == "ru" else "ru_RU"
+    og_alt = OG_ALT[lang]
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -394,7 +500,7 @@ def head(route: Route) -> str:
 {GA}
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
+{robots}<title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="{lang}" href="{url}">
@@ -409,16 +515,26 @@ def head(route: Route) -> str:
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="{locale}">
+<meta property="og:locale:alternate" content="{alt_locale}">
 <meta property="og:image" content="{BASE}/assets/{card}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{og_alt}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
+{ld}
 </head>
 <body>
 """
+
+
+# Alt text for the social card. A card without it is an unlabelled image to a
+# screen reader and to anything that reads a link preview aloud.
+OG_ALT = {
+    "en": "Askbase: a question in plain words, the table it returned and the SQL behind it",
+    "ru": "Askbase: вопрос обычными словами, полученная таблица и запрос, которым она посчитана",
+}
 
 
 # The article byline from the house style, used verbatim on signed running text.
@@ -528,6 +644,11 @@ GH_ICON = (
 # Nav and footer are built per language so that every link inside a language
 # stays inside it. A visitor who lands on a Russian page and clicks through
 # should not silently end up reading English.
+SKIP = {
+    "en": '<a class="skip" href="#content">Skip to content</a>\n',
+    "ru": '<a class="skip" href="#content">Перейти к содержанию</a>\n',
+}
+
 NAV = {
     "en": """<nav class="nav" aria-label="Main navigation">
   <a class="brand" href="{self_home}" aria-label="Askbase, home">
@@ -658,6 +779,7 @@ def build(check_only: bool) -> int:
     # yet, or one missing its byline, is not: that is work outstanding, not a
     # false number going out.
     built, fatal, soft, pending = [], [], [], []
+    lastmod: dict[str, str] = {}
     for name, route in ROUTES.items():
         path = route.path
         src = PAGES / f"{name}.html"
@@ -672,6 +794,7 @@ def build(check_only: bool) -> int:
             soft.append(f"{name}: текст страницы не написан ({where})")
             continue
         body = src.read_text(encoding="utf-8")
+        meta = page_meta(body)
         body = re.sub(r"^<!--meta.*?-->\s*", "", body, flags=re.S)
         if route.signed and "<!--byline-->" not in body:
             soft.append(f"{name}: нет метки <!--byline-->, подписанная страница пойдёт без автора")
@@ -702,14 +825,20 @@ def build(check_only: bool) -> int:
                    .replace("{self_home}", url_of(home))
                    .replace("{twin}", url_of(ROUTES[route.twin]))
                    .replace("{self}", url_of(route)))
-            page = with_prefix(head(route) + nav + body + FOOT[route.lang]
-                              + BANNER[route.lang] + TAIL)
+            body = table_scopes(body)
+            # Landmarks: the page had a nav and a footer and nothing saying
+            # where the content itself starts, so a keyboard reader walked the
+            # whole menu on every page to reach it.
+            page = with_prefix(head(route, meta, body) + SKIP[route.lang] + nav
+                              + f'<main id="content">{body}</main>'
+                              + FOOT[route.lang] + BANNER[route.lang] + TAIL)
             out.write_text(page, encoding="utf-8")
             if name == "notfound":
                 # The host serves the not-found page from /404.html at the root.
                 # Without that file a visitor gets the platform's default page.
                 (SITE / "404.html").write_text(page, encoding="utf-8")
         built.append(path)
+        lastmod[path] = meta.get("checked") or meta.get("published") or ""
         if path.endswith("404"):
             built.pop()   # exists as a file, never in the sitemap
 
@@ -735,16 +864,19 @@ def build(check_only: bool) -> int:
               file=sys.stderr)
         return 1
     if not check_only:
-        write_meta(built)
+        write_meta(built, lastmod)
     return 0
 
 
-def write_meta(built: list[str]) -> None:
+def write_meta(built: list[str], lastmod: dict[str, str] | None = None) -> None:
     # Trailing slash, to match the canonical link on every page. A sitemap that
     # lists /comparison while the page declares /comparison/ reports two URLs
     # for one page.
+    lastmod = lastmod or {}
     urls = "\n".join(
-        f"  <url><loc>{BASE}/{p + '/' if p.strip('/') else ''}</loc></url>"
+        f"  <url><loc>{BASE}/{p + '/' if p.strip('/') else ''}</loc>"
+        + (f"<lastmod>{lastmod[p]}</lastmod>" if lastmod.get(p) else "")
+        + "</url>"
         for p in sorted(built)
     )
     (SITE / "sitemap.xml").write_text(

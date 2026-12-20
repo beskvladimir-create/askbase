@@ -580,3 +580,139 @@ def test_the_privacy_page_does_not_claim_there_is_no_analytics():
                       "Аналитика не подключена", "ни аналитики"):
             assert claim not in html, f"{page}: осталось обещание «{claim}»"
         assert build_site.GA_ID in html
+
+
+def test_the_not_found_page_is_not_indexable():
+    """A 404 page at a real path is a page a crawler can keep.
+
+    It is built as site/404/index.html and site/404.html, so without a robots
+    directive it is indexable like any other file, and a stale inbound link
+    puts "page not found" into search results under the product's name. It
+    stays followable: the links on it are the way out.
+    """
+    for page in ("404/index.html", "ru/404/index.html", "404.html"):
+        html = (pathlib.Path(build_site.SITE) / page).read_text(encoding="utf-8")
+        assert '<meta name="robots" content="noindex, follow">' in html, page
+
+
+def test_a_page_with_a_visible_breadcrumb_declares_the_same_one():
+    """The trail is on the page already, so it may as well be readable.
+
+    The label is taken from nav.crumbs rather than written twice, which is the
+    point: a second copy is a second thing to forget when a page is renamed.
+    """
+    html = (pathlib.Path(build_site.SITE) / "install" / "index.html").read_text(encoding="utf-8")
+    blocks = [json.loads(m) for m in
+              re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+    trail = [b for b in blocks if b.get("@type") == "BreadcrumbList"]
+    assert trail, "страница с крошками не объявляет BreadcrumbList"
+    names = [i["name"] for i in trail[0]["itemListElement"]]
+    assert names[0] == "Askbase"
+    assert names[1] in html, "в разметке крошка названа иначе, чем на странице"
+
+    home = (pathlib.Path(build_site.SITE) / "index.html").read_text(encoding="utf-8")
+    assert "BreadcrumbList" not in home, "у главной нет крошек, объявлять нечего"
+
+
+def test_every_page_carries_the_date_it_was_last_checked():
+    """The dates sit in every page file and used to reach nothing.
+
+    Only the tests read the meta comment, so neither the page nor the sitemap
+    said when anything was written or last verified.
+    """
+    html = (pathlib.Path(build_site.SITE) / "install" / "index.html").read_text(encoding="utf-8")
+    page = [json.loads(m) for m in
+            re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)][0]
+    assert page["datePublished"] == "2026-10-23"
+    assert page["dateModified"] == "2026-12-08"
+
+    sitemap = (pathlib.Path(build_site.SITE) / "sitemap.xml").read_text(encoding="utf-8")
+    assert "<lastmod>" in sitemap
+
+
+def test_the_social_card_is_labelled():
+    for page in ("index.html", "ru/index.html"):
+        html = (pathlib.Path(build_site.SITE) / page).read_text(encoding="utf-8")
+        assert 'property="og:image:alt"' in html, page
+
+
+def test_no_page_is_shipped_with_a_description_too_thin_to_be_shown():
+    """A description under about 110 characters gets replaced by the engine.
+
+    Six pages shipped with one, including two that fitted in a single clause,
+    so the snippet a reader saw was whatever the crawler picked out of the
+    body. The not-found pages are exempt: they are not indexed.
+    """
+    seen: dict[str, str] = {}
+    for name, route in build_site.ROUTES.items():
+        if route.path.endswith("404"):
+            continue
+        assert 110 <= len(route.desc) <= 165, f"{name}: описание в {len(route.desc)} знаков"
+        assert len(route.title) <= 62, f"{name}: заголовок в {len(route.title)} знаков"
+        for field, value in (("заголовок", route.title), ("описание", route.desc)):
+            key = f"{field}:{value}"
+            assert key not in seen, f"{name} и {seen[key]} делят {field}"
+            seen[key] = name
+
+
+def test_the_install_description_does_not_still_call_the_build_unsigned():
+    """The signature landed in 0.1.2 and the meta description did not.
+
+    It is the sentence a search result shows, so it was telling everyone the
+    build is unsigned while the page itself said the opposite.
+    """
+    for name in ("install", "ru-ustanovka"):
+        desc = build_site.ROUTES[name].desc
+        for stale in ("unsigned", "неподписанн"):
+            assert stale not in desc, f"{name}: в описании осталось «{stale}»"
+
+
+def test_every_table_header_says_what_it_labels():
+    """A th without a scope leaves the reader's software guessing.
+
+    Seven of twenty-seven had one. The rule is applied in the build, so the
+    next table written in a page source gets it without anybody remembering.
+    """
+    for page in ("comparison/index.html", "ru/sravnenie/index.html",
+                 "model-ranking/index.html", "install/index.html", "index.html"):
+        html = (pathlib.Path(build_site.SITE) / page).read_text(encoding="utf-8")
+        heads = re.findall(r"<th(?=[\s>])[^>]*>", html)
+        bare = [h for h in heads if "scope=" not in h]
+        assert not bare, f"{page}: заголовки без scope: {bare[:3]}"
+
+
+def test_a_scope_written_by_hand_is_not_doubled():
+    marked = '<thead><tr><th scope="col">A</th><th>B</th></tr></thead>'
+    out = build_site.table_scopes(marked)
+    assert out.count("scope=") == 2
+    assert 'scope="col" scope="col"' not in out
+
+
+def test_every_page_says_where_the_content_starts():
+    """A skip link is only useful if its target exists on the same page."""
+    for name, route in build_site.ROUTES.items():
+        page = pathlib.Path(build_site.SITE) / route.path / "index.html"
+        if not page.exists():
+            continue
+        html = page.read_text(encoding="utf-8")
+        assert html.count('<main id="content">') == 1, route.path
+        assert 'class="skip" href="#content"' in html, route.path
+        assert html.index('class="skip"') < html.index('<nav class="nav"'), (
+            f"{route.path}: ссылка к содержанию стоит после меню, то есть бесполезна")
+
+
+def test_no_withdrawn_preprint_figure_is_anywhere_in_the_published_site():
+    """The first preprint's numbers were withdrawn and one of them survived.
+
+    It sat in llms.txt, which no number guard covers because that file is
+    prose: 51.63% was being served to every model that reads the site while
+    the pages carried 54.89%. A reviewer who finds two different figures for
+    one measurement has every reason to stop reading. The check covers the
+    whole published tree, not only the pages the build resolves.
+    """
+    withdrawn = ("51.63", "51.76", "50.39")
+    root = pathlib.Path(build_site.SITE)
+    for path in list(root.rglob("*.html")) + list(root.rglob("*.txt")):
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for figure in withdrawn:
+            assert figure not in text, f"{path.relative_to(root)}: отозванное число {figure}"

@@ -5,7 +5,7 @@
 > application itself sends nothing anywhere.
 > Built and measured by Vladimir Beskorovainyi, Besk Tech.
 
-Updated: 2026-12-09
+Updated: 2026-12-20
 
 ## What makes it different
 
@@ -16,27 +16,35 @@ Updated: 2026-12-09
   processing is offline.
 - Accuracy is measured under a protocol fixed before the run, on a held-out
   set frozen with a SHA-256 digest, and published with confidence intervals
-  and failures included. Six models have been run. The best of them answers
-  49.0% of the English wordings and 50.0% of the Russian ones exactly right,
-  95% interval 36.5 to 61.5, and every per-question prediction is published
-  including the wrong ones. Of the pre-registered thresholds, the one that
-  asked for 65% on BIRD dev was not met by any model, the latency ceiling was
-  met by four of six, and the rest are undetermined at 48 tasks. The interval
-  code exists
-  (percentile bootstrap over questions, 2000 resamples, seed 0, and one
-  verdict rule that is allowed to return "undetermined"). Set 1 of the
-  held-out set was frozen on 27.10.2026 with a SHA-256 per domain, published
-  before any tool ran on it, together with the thresholds and the evaluation
-  rules (HOLDOUT.md). It covers all six domains and holds 48 of the planned
-  600 tasks, which is why it is a calibration set: at that size it fixes the
-  three open thresholds and measures the gap between languages, and it cannot
-  separate models whose accuracy differs by less than about 28 points. Set 2,
-  the deciding one, is not generated yet. Figures on the site are
-  substituted from the results files by the build, never typed by hand, and
-  the build refuses to publish a figure no results file backs. A run in which
-  more than half the requests failed is refused by the runner rather than
-  written out, and a run withdrawn after the fact is moved aside with a
-  written reason.
+  and failures included. The application answers 57.5% of the English
+  questions and 48.6% of the Russian ones exactly right on held-out set 2,
+  with Qwen2.5-Coder-14B in the configuration the application ships, 95%
+  intervals 52.43 to 62.33 and 43.58 to 53.99. The same weights without the
+  application's prompt give 36.8% and 30.9%, which is what the prompt is
+  worth. Every per-question prediction is published, the wrong ones included.
+  Intervals are a percentile bootstrap over tasks, 2000 resamples, seed 0,
+  with one verdict rule that is allowed to return "undetermined".
+- Two held-out sets exist and both are spent. Set 1 was frozen on 27.10.2026
+  with a SHA-256 per domain and is published in full: 48 tasks over six
+  domains, a calibration set that cannot separate models closer than about 28
+  points. Set 2 was frozen on 02.11.2026, 288 tasks over the same six domains
+  with four wordings each, and was run once between 2 and 4 November 2026.
+  Its question wordings stay closed while the set is live, because publishing
+  them would put them in the training data of the next model measured on it.
+  Everything else about it is public: the freeze digests, the gold query, the
+  prediction and the verdict for every task, the trap classes, the latency
+  and the hand review of the failures. Nothing may be decided on either set
+  any more; a further threshold needs a third set. Of the pre-registered
+  thresholds on set 2, the prompt threshold was met in both languages, by
+  20.66 and 17.71 points; the latency ceiling of 20 seconds was not met in
+  English, at 23.88 seconds, and was met in Russian at 17.52; two are
+  undetermined and one has no verdict at all, because no closed model was run
+  on the set and there is nothing to compare against.
+- Figures on the site are substituted from the results files by the build,
+  never typed by hand, and the build refuses to publish a figure no results
+  file backs. A run in which more than half the requests failed is refused by
+  the runner rather than written out, and a run withdrawn after the fact is
+  moved aside with a written reason.
 - Read-only is enforced at the database connection, every statement is parsed
   before execution, only a single SELECT is allowed, recursive common table
   expressions are refused, and a row limit and timeout are imposed.
@@ -54,7 +62,9 @@ Updated: 2026-12-09
 - /where-your-data-goes/ : what leaves the machine, product by product, including
   what could not be confirmed.
 - /author/ : Vladimir Beskorovainyi, publications and the benchmark this is built on.
-- /install/ : the macOS build, and why release 0.1.0 should not be used.
+- /install/ : the macOS build for Apple Silicon, signed with a Developer ID
+  certificate and notarised by Apple from 0.1.2 on, with the commands to check
+  the disk image yourself and the reason release 0.1.0 should not be used.
 - /read-only-access/ : for database administrators, what the application executes
   and the SQL for a role that can do nothing else.
 - /privacy/ : what the application and the site record. No account, no telemetry
@@ -66,18 +76,25 @@ Updated: 2026-12-09
 
 ## Research behind it
 
-- Beskorovainyi V. How Far Do On-Prem Open LLMs Get on Text-to-SQL?
-  arXiv:2606.29733. Code and results: Zenodo DOI 10.5281/zenodo.20952794
-- Measured there: Qwen2.5-Coder-32B reaches 51.63% execution accuracy on BIRD dev
-  with self-correction; schema linking significantly hurt accuracy; self-consistency
-  gained 0.13 points for about five times the tokens.
+- Beskorovainyi V. How far do on-premises open LLMs get on Text-to-SQL?
+  A cross-family size and technique frontier on BIRD. arXiv:2606.29733.
+  Code and results: Zenodo DOI 10.5281/zenodo.20952793, release v0.3.0 of
+  github.com/beskvladimir-create/nl2sql-onprem-bench.
+- Measured there, on the official BIRD dev comparison, n=1534, self-hosted at
+  16 bits: Qwen2.5-Coder-32B reaches 54.89% execution accuracy, 56.19% with
+  self-correction, and 56.13% with self-consistency on top of it, so
+  self-consistency costs about five times the tokens and returns nothing.
+  Qwen2.5-Coder-14B reaches 52.02% and the 7B 42.63%. Lexical schema linking
+  did not help: 53.72% against the 54.89% baseline.
+- The figures of the first preprint are withdrawn and are not reported
+  anywhere. The harness was corrected, the official BIRD scoring was adopted,
+  and every run was re-scored for v0.3.0, which is the release the revised
+  paper matches.
 
 ## What is still missing
 
-Set 2 of the held-out set, 600 tasks, is not generated. Until it exists every
-figure here comes from a 48 task calibration set whose failures have been read
-by hand, which makes it development data: it fixes the open thresholds and it
-cannot settle a difference of less than about 28 points between two models.
-The schema-annotation step that raises accuracy on that set is in the
-application but its gain is a development number and is not published as a
-held-out one.
+A third held-out set. Sets 1 and 2 are both spent, so no new threshold can be
+decided until one exists. Builds for Intel Macs and for Windows are not
+packaged. The application reads SQLite files; PostgreSQL is next and is not in
+this build. Of the measured thresholds, the latency ceiling in English stands
+unmet and is reported as unmet.

@@ -15,8 +15,8 @@ gtag('config','G-WP6XGLYB21');
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WP6XGLYB21"></script>
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Askbase: how it compares</title>
-<meta name="description" content="What the existing text-to-SQL tools do, under which licence, and where the model runs.">
+<title>Askbase compared with other text-to-SQL tools</title>
+<meta name="description" content="What the existing text-to-SQL tools do, under which licence, and where the model runs. Eight products checked against their own documentation.">
 <link rel="canonical" href="https://askbase.besk.tech/comparison/">
 <link rel="alternate" hreflang="en" href="https://askbase.besk.tech/comparison/">
 <link rel="alternate" hreflang="ru" href="https://askbase.besk.tech/ru/sravnenie/">
@@ -26,19 +26,23 @@ gtag('config','G-WP6XGLYB21');
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Askbase">
-<meta property="og:title" content="Askbase: how it compares">
-<meta property="og:description" content="What the existing text-to-SQL tools do, under which licence, and where the model runs.">
+<meta property="og:title" content="Askbase compared with other text-to-SQL tools">
+<meta property="og:description" content="What the existing text-to-SQL tools do, under which licence, and where the model runs. Eight products checked against their own documentation.">
 <meta property="og:url" content="https://askbase.besk.tech/comparison/">
 <meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:image" content="https://askbase.besk.tech/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Askbase: a question in plain words, the table it returned and the SQL behind it">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Askbase: how it compares", "description": "What the existing text-to-SQL tools do, under which licence, and where the model runs.", "inLanguage": "en", "url": "https://askbase.besk.tech/comparison/", "isPartOf": {"@type": "WebSite", "name": "Askbase", "url": "https://askbase.besk.tech/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Askbase compared with other text-to-SQL tools", "description": "What the existing text-to-SQL tools do, under which licence, and where the model runs. Eight products checked against their own documentation.", "inLanguage": "en", "url": "https://askbase.besk.tech/comparison/", "isPartOf": {"@type": "WebSite", "name": "Askbase", "url": "https://askbase.besk.tech/"}, "datePublished": "2026-10-21", "dateModified": "2026-11-04"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Askbase", "item": "https://askbase.besk.tech/"}, {"@type": "ListItem", "position": 2, "name": "Comparison", "item": "https://askbase.besk.tech/comparison/"}]}</script>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <nav class="nav" aria-label="Main navigation">
   <a class="brand" href="/" aria-label="Askbase, home">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="#fff" stroke-opacity=".5"/><path d="M6.8 9.2h7.2" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M6.8 12.5h10.4" stroke="#fff" stroke-opacity=".7" stroke-width="1.7" stroke-linecap="round"/><path d="M6.8 15.8h4.8" stroke="#fff" stroke-opacity=".4" stroke-width="1.7" stroke-linecap="round"/><rect x="15.6" y="7.6" width="1.6" height="3.2" rx=".8" fill="#fff"/></svg>
@@ -55,32 +59,32 @@ gtag('config','G-WP6XGLYB21');
     <a class="btn primary small" href="/install/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8C7 7.3 5.6 8.2 4.8 9.6c-1.6 2.8-.4 6.9 1.1 9.1.8 1.1 1.7 2.3 2.8 2.3 1.1-.1 1.6-.7 2.9-.7s1.8.7 3 .7 2-1.1 2.7-2.2c.9-1.3 1.2-2.5 1.2-2.6 0 0-2.3-.9-2.3-3.6zM14.2 5.6c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.3z"/></svg>Download</a>
   </div>
 </nav>
-<article class="page">
+<main id="content"><article class="page">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Askbase</a> / Comparison</nav>
     <div class="eyebrow">Comparison &middot; checked 4 November 2026</div>
     <h1>Where each of these tools sends your schema</h1>
     <div class="byline"><span>Vladimir Beskorovainyi, Enterprise AI Architect &amp; CTO, author of the Amazon bestseller &ldquo;Enterprise AI: The KATA Way&rdquo;, founder of Besk Tech (<a href="https://besk.tech">besk.tech</a>)</span></div>
     <div class="prose">
-      <p class="lead">Eight tools are commonly recommended for asking a database questions in plain language, and Askbase is the ninth row below. I checked each one against its own repository, licence file and pricing page rather than against a review. Here is what that turned up.</p>
+      <p class="lead">Eight tools are commonly recommended for asking a database questions in plain language, and Askbase is the ninth entry in the table below. I checked each one against its own repository, licence file and pricing page rather than against a review. Here is what that turned up.</p>
 
       <div class="stats">
-        <div><b>2</b><span>projects are no longer maintained: Vanna was archived on 2 February 2026 with 23,804 stars, Dataherald has had no commit on its default branch since 11 July 2024</span></div>
+        <div><b>2</b><span>projects are no longer maintained: Vanna was archived on 2 February 2026 with 23,804 stars; Dataherald has had no commit on its default branch since 11 July 2024</span></div>
         <div><b>1</b><span>has changed away from an open licence: Chat2DB from version 5.3.0 forbids providing the software to anyone outside your own organisation without written authorisation</span></div>
         <div><b>0</b><span>of the eight publish an execution accuracy on a public benchmark measured under a stated protocol</span></div>
       </div>
 
       <h2>What each tool is, on the record</h2>
-      <p>Licences and commit dates come from the GitHub API on 4 November 2026. The date is the last commit on the default branch, which can be older than the last push to the repository. Prices come from the vendor&rsquo;s own pricing page on the same day. Accuracy is listed only where the project publishes a figure on a public benchmark under a stated protocol.</p>
+      <p>Licences and commit dates were read from the GitHub API on 4 November 2026. The date is the last commit on the default branch, which can be older than the last push to the repository. Prices were read from the vendor&rsquo;s own pricing page on the same day. Accuracy is listed only where the project publishes a figure on a public benchmark under a stated protocol.</p>
 
       <div class="table-wrap"><table>
         <thead>
           <tr>
-            <th>Tool</th>
-            <th>Licence</th>
-            <th>Last commit</th>
-            <th>Where the model runs</th>
-            <th>Published accuracy</th>
+            <th scope="col">Tool</th>
+            <th scope="col">Licence</th>
+            <th scope="col">Last commit</th>
+            <th scope="col">Where the model runs</th>
+            <th scope="col">Published accuracy</th>
           </tr>
         </thead>
         <tbody>
@@ -153,19 +157,19 @@ gtag('config','G-WP6XGLYB21');
       <h2>The distinction the table is built around</h2>
       <p>A desktop application is not the same thing as a local model, and the difference decides whether a regulated organisation may use the tool at all.</p>
       <p>AskYourDatabase is the closest product to Askbase in form. It installs on the desktop, connects to PostgreSQL, MySQL, SQL Server, MongoDB and BigQuery, and returns a table, a chart and an explanation. Its Desktop Ultimate seat includes unlimited use of Claude Sonnet 5, Claude Haiku 4.5 and GPT-4.1, which means the model is a cloud service. The vendor states the position plainly on its own pricing page: desktop connections run from your device, and that does not mean the AI processing is offline. A local model is available in the enterprise tier, priced on request, with hosting and maintenance on top.</p>
-      <p>DataLine reaches privacy from the other direction. It stores everything on the device and, by default, hides the data from the language model it calls. The schema and the question still leave the machine, and the README notes that the hiding can be switched off. It is also licensed GPL-3.0, which is a copyleft licence, and its README currently asks for maintainers.</p>
-      <p><em class="p">Asking a question is not the same as sending the question.</em> That is the whole of the distinction, and it is the reason the right-hand column of the table exists.</p>
+      <p>DataLine approaches privacy from the other direction. It stores everything on the device and, by default, hides the data from the language model it calls. The schema and the question still leave the machine, and the README notes that the hiding can be switched off. It is also licensed under GPL-3.0, which is a copyleft licence, and its README currently asks for maintainers.</p>
+      <p><em class="p">Asking a question is not the same as sending the question.</em> That is the whole of the distinction, and it is why the table has a column for where the model runs.</p>
 
       <h2>Two licence facts worth knowing before you build on something</h2>
-      <p>Chat2DB is widely described as open source. For version 5.3.0 and later this is no longer accurate. Its licence is a modified Apache 2.0 with additional conditions: personal use, academic and non-profit self-hosting, and internal use within your own organisation are permitted, while providing an external product or service, managed delivery for an outside party, distributing binaries to an outside party, embedding it in a product, and white-label or OEM delivery each require written authorisation. Releases before 5.3.0 remain under plain Apache 2.0.</p>
+      <p>Chat2DB is widely described as open source. For version 5.3.0 and later this is no longer accurate. Its licence is a modified Apache 2.0 with additional conditions. Personal use, academic and non-profit self-hosting, and internal use within your own organisation are permitted. Written authorisation is required to provide an external product or service, to run it as managed delivery for an outside party, to distribute binaries to an outside party, to embed it in a product, and for white-label or OEM delivery. Releases before 5.3.0 remain under plain Apache 2.0.</p>
       <p>WrenAI is multi-licensed by path. The core, SDK, skills and examples are Apache-2.0 and the documentation is CC BY 4.0. The repository also ships the text of AGPL-3.0 in advance, for modules that do not exist yet, and states that the licence table will be updated when they appear. The names and logos are trademarks and are not covered by any of those licences.</p>
 
       <h2>The column that is empty for everyone</h2>
       <p>I could not find a published execution accuracy on a public benchmark, measured under a stated protocol, for any of the eight tools above. Several publish demonstrations. Several are built on models whose authors publish benchmark figures, which is a different claim: a figure for a model is not a figure for the tool wrapped around it.</p>
-      <p>Askbase fills it. The protocol was fixed in advance, the questions were frozen with a SHA-256 digest before any tool ran on them, and the figures on this site are substituted from the results files by the build rather than typed into the page. The figure is not flattering and the <a href="/model-ranking/">ranking page</a> says why: the set was written to find the places where a model is confidently wrong. Every prediction behind it is published, the wrong ones included.</p>
+      <p>Askbase fills it. The protocol was fixed in advance, the questions were frozen with a SHA-256 digest before any tool ran on them, and the build substitutes the figures on this site from the results files rather than anyone typing them into the page. The figure is not flattering and the <a href="/model-ranking/">ranking page</a> says why: the set was written to find the places where a model is confidently wrong. Every prediction behind it is published, the wrong ones included.</p>
 
       <div class="callout">
-        <p><strong>Why a frozen set, rather than a public benchmark alone.</strong> Jin, Choi, Zhu and Kang, writing in <a href="https://doi.org/10.14778/3796195.3796206">PVLDB 19(5)</a>, found annotation errors in 52.8% of BIRD Mini-Dev problems and 62.8% of the Spider 2.0-Snow problems with open gold queries. Correcting them moved leading systems by up to 19 points and by as much as nine places, five on average in the ranking. An absolute score on a public benchmark is therefore not a promise about anyone&rsquo;s data, including ours.</p>
+        <p><strong>Why a frozen set, rather than a public benchmark alone.</strong> Jin, Choi, Zhu and Kang, writing in <a href="https://doi.org/10.14778/3796195.3796206">PVLDB 19(5)</a>, found annotation errors in 52.8% of BIRD Mini-Dev problems and 62.8% of the Spider 2.0-Snow problems with open gold queries. Correcting them moved leading systems by up to 19 points, and by as much as nine places in the ranking, five on average. An absolute score on a public benchmark is therefore not a promise about anyone&rsquo;s data, mine included.</p>
       </div>
 
       <h2>How to check this page</h2>
@@ -181,7 +185,7 @@ gtag('config','G-WP6XGLYB21');
     </div>
   </div>
 </article>
-
+</main>
 <footer>
   <div class="wrap">
     <span>Vladimir Beskorovainyi, Besk Tech (<a href="https://besk.tech">besk.tech</a>)</span>
