@@ -137,7 +137,7 @@ ROUTES: dict[str, Route] = {
         "where-your-data-goes", "en",
         "Askbase: where your data goes",
         "Which products send your schema and your questions off your machine and "
-        "which do not, product by product, including what I could not confirm.",
+        "which do not, product by product, including what we could not confirm.",
         twin="ru-kuda-uhodyat-dannye",
     ),
     "author": Route(

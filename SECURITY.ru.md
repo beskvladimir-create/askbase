@@ -7,8 +7,8 @@
 Сообщите через репозиторий: **Security**, затем **Report a vulnerability**,
 по адресу
 [github.com/beskvladimir-create/askbase/security/advisories/new](https://github.com/beskvladimir-create/askbase/security/advisories/new).
-Переписку видите только вы и я, и из неё же публикуется advisory, когда
-исправление вышло. Этот путь я предпочитаю. Сообщение, исправление и advisory
+Переписку видите только вы и мы, и из неё же публикуется advisory, когда
+исправление вышло. Этот путь мы предпочитаем. Сообщение, исправление и advisory
 остаются в одном месте.
 
 Если не хотите пользоваться GitHub, напишите на **admin@besk.tech**, в теме

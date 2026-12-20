@@ -26,7 +26,7 @@
       </ul>
       <p>On top of that, each query carries a timeout and a cap on the number of rows returned.</p>
 
-      <h2>Why the application's own rules are not enough</h2>
+      <h2>Why the application&rsquo;s own rules are not enough</h2>
       <p>Because one layer is one layer. Pedro and co-authors showed at ICSE 2025 that on an unmodified agent framework an instruction injected through text obtained full read and write access, and that defences built by rewording the prompt proved exceedingly fragile.</p>
       <p>A read-only role also does not prevent denial of service. In a vulnerability report against Langchain-Chatchat, a heavy recursive <code>WITH</code> exhausted resources while read-only mode was enabled. That is why recursive expressions are refused by the parser here, not by permissions.</p>
       <div class="callout">
@@ -65,7 +65,7 @@ ALTER USER 'askbase_ro'@'localhost'
       <p>MySQL has no per-role statement timeout. Version 0.1.2 does not connect to MySQL at all, and the timeout the application enforces is a SQLite one, so until MySQL is supported that limit has to come from the server side. As with PostgreSQL, hide individual columns behind views rather than granting the underlying tables.</p>
 
       <h2>SQLite</h2>
-      <p>SQLite has no users; permissions are the file's. Work from a copy rather than the live file, and take the copy in a way that cannot catch the database mid-write.</p>
+      <p>SQLite has no users; access is whatever the file&rsquo;s permissions allow. Work from a copy rather than the live file, and take the copy in a way that cannot catch the database mid-write.</p>
       <pre class="sql"><code>sqlite3 /path/to/analytics.sqlite ".backup '/path/to/analytics-ro.sqlite'"
 chmod 444 /path/to/analytics-ro.sqlite</code></pre>
 

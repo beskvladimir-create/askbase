@@ -65,7 +65,7 @@ gtag('config','G-WP6XGLYB21');
     <div class="eyebrow">Open ranking &middot; protocol frozen 21 October 2026</div>
     <h1 class="lb-h1">Open-weight text&#8209;to&#8209;SQL models, ranked</h1>
     <div class="byline"><span>Vladimir Beskorovainyi, Enterprise AI Architect &amp; CTO, author of the Amazon bestseller &ldquo;Enterprise AI: The KATA Way&rdquo;, founder of Besk Tech (<a href="https://besk.tech">besk.tech</a>)</span></div>
-    <p class="lb-lead">Six models you can download and run yourself, and my own engine among them with no special treatment. The same 288 questions, one prompt, one evaluator, one computer.</p>
+    <p class="lb-lead">Six models you can download and run yourself, with our own engine among them and no special treatment for it. The same 288 questions, one prompt, one evaluator, one computer.</p>
 
     
     <div data-when="results">
@@ -117,12 +117,12 @@ gtag('config','G-WP6XGLYB21');
       </div>
 
       <div class="lb-legend">
-        <p><span class="key lead"></span> <strong>The white mark on the left is the leader.</strong> <span class="key tie"></span> <strong>A grey one means the row is indistinguishable from the leader</strong>: its interval overlaps the leader’s. Inside the leader’s band right now: <b id="tiecount">&hellip;</b>. At 288 tasks the interval is about five points either way, and the order inside that band proves nothing.</p>
-        <p class="lb-foot">The Askbase row is the same open Qwen2.5-Coder-14B weights plus the application’s prompt, on the same set and through the same interface. It belongs to this site’s held-out set and is not part of the BIRD study published as <a href="https://arxiv.org/abs/2606.29733">arXiv:2606.29733</a>.</p>
+        <p><span class="key lead"></span> <strong>The white mark on the left is the leader.</strong> <span class="key tie"></span> <strong>A grey one means the row cannot be told apart from the leader</strong>, because its interval overlaps. Inside the leader&rsquo;s band right now: <b id="tiecount">&hellip;</b>. With 288 tasks the interval is about five points either way, and the order inside that band proves nothing.</p>
+        <p class="lb-foot">The Askbase row is the same open Qwen2.5-Coder-14B weights plus the application&rsquo;s prompt, on the same set and through the same interface. The figure comes from this site&rsquo;s held-out set and is not part of the BIRD study published as <a href="https://arxiv.org/abs/2606.29733">arXiv:2606.29733</a>.</p>
       </div>
 
       <ul class="lb-sum">
-        <li><b>The prompt decides more than the choice of model.</b> The same weights with the application’s prompt gain 20.66 points in English, interval 15.62 to 25.69.</li>
+        <li><b>The prompt matters more than the choice of model.</b> The same weights with the application&rsquo;s prompt gain 20.66 points in English, interval 15.62 to 25.69.</li>
         <li><b>The SQL specialised models come last here.</b> The 65.32 claimed for XiYanSQL-14B becomes 19.3 in English, on a set it had never seen.</li>
         <li><b>The headline figure is low on purpose.</b> The set is built from traps. On the questions without a schema trap the leader is right 83.3% of the time.</li>
       </ul>
@@ -130,7 +130,7 @@ gtag('config','G-WP6XGLYB21');
 
     <div class="prose">
       <h2>What this measurement is</h2>
-      <p>The published figures for text-to-SQL models cannot be compared with one another. Each one was produced by the model’s own authors, with their own prompt and their own way of writing the schema into it, and that difference is larger than the difference between the models. Here every model is measured the same way, and the protocol was published before the run rather than after it.</p>
+      <p>The published figures for text-to-SQL models cannot be compared with one another. Each one was produced by the model&rsquo;s own authors, with their own prompt and their own way of writing the schema into it, and that variation is larger than the difference between the models. Here every model is measured the same way, and the protocol was published before the run rather than after it.</p>
       <ul class="lb-meta">
         <li><b>6</b><span>models run, 16 runs in all</span></li>
         <li><b>288</b><span>questions over six schemas written after the models were trained</span></li>
@@ -145,11 +145,11 @@ gtag('config','G-WP6XGLYB21');
       <p>Wording agreement has to be read together with accuracy. XiYanSQL-14B has the highest of all, 91.3% in Russian, and the lowest accuracy. It answers consistently, and consistently wrong.</p>
 
       <h2>Where Askbase is in this</h2>
-      <p>The row in the table is new. The application’s prompt was tuned on the first held-out set, so a figure from that set would have been a score on an examination it had already seen. A second set was written for the decision: 288 tasks over the same six schemas, four wordings each, frozen with a SHA-256 digest on 2 November, before the first request. The run went from 2 to 4 November, once, from committed code. The first set stays labelled as the calibration set, and nothing may be decided on it any more.</p>
+      <p>The row in the table is new. The application&rsquo;s prompt was tuned on the first held-out set, so a figure from that set would have been a score on an examination it had already seen. We wrote a second set for the decision. It is 288 tasks over the same six schemas, four wordings each, frozen with a SHA-256 digest on 2 November, before the first request. It ran once, from 2 to 4 November, from committed code. The first set stays labelled as the calibration set, and nothing may be decided on it any more.</p>
       <p>The engine went through the same interface as the others, in the same question order and with the same evaluator. The prompt is the only difference. The second arm, with the tables left in creation order, will not ship. The rule was written before the run: the paired interval against the shipping prompt had to exclude zero in both languages. It came out at -4.34 to 1.04 in English and -1.56 to 3.82 in Russian.</p>
 
       <h2>What the model authors claim</h2>
-      <p>These are the figures from model cards and papers, and in the last row from my own measurement. Each was produced with its own prompt, its own schema format and its own decoding, on a benchmark whose expert-audited slice carries annotation errors in 52.8% of its problems. They cannot be compared with one another and they do not add up to a ranking. The table is kept here so that the distance between the claimed figures and the measured ones is visible.</p>
+      <p>These are the figures from model cards and papers, and in the last row from our own measurement. Each was produced with its own prompt, its own schema format and its own decoding, on a benchmark where an expert audit found annotation errors in 52.8% of the problems it checked. They cannot be compared with one another and they do not add up to a ranking. The table stays here to show the distance between the claimed figures and the measured ones.</p>
       <div class="table-wrap"><table class="claims">
         <thead><tr><th scope="col">Model</th><th scope="col" class="num">Claimed on BIRD dev</th><th scope="col" class="num">Measured here, en</th><th scope="col">Weights</th></tr></thead>
         <tbody>
@@ -159,14 +159,14 @@ gtag('config','G-WP6XGLYB21');
           <tr><td>XiYanSQL-QwenCoder-14B<small>14B, XGenerationLab</small></td><td class="num">65.32</td><td class="num">19.3</td><td><span class="flag">downloadable</span></td></tr>
           <tr><td>OmniSQL-32B<small>32B, RUC</small></td><td class="num">64.5</td><td class="num">not run</td><td><span class="flag">downloadable</span></td></tr>
           <tr><td>XiYanSQL-QwenCoder-7B<small>7B, XGenerationLab</small></td><td class="num">62.13</td><td class="num">22.4</td><td><span class="flag">downloadable</span></td></tr>
-          <tr><td>Qwen2.5-Coder-32B<small>32B, general purpose, with self-correction &middot; my own measurement</small></td><td class="num">56.19</td><td class="num">not run</td><td><span class="flag">downloadable</span></td></tr>
+          <tr><td>Qwen2.5-Coder-32B<small>32B, general purpose, with self-correction &middot; our own measurement</small></td><td class="num">56.19</td><td class="num">not run</td><td><span class="flag">downloadable</span></td></tr>
         </tbody>
       </table></div>
       <p class="note">The 32B models were not run. In Q4_K_M such a model is about 20 GB, and the reference machine for the latency threshold has 24 GB in total, which leaves no room for an application around it. OmniSQL-32B and Qwen3-Coder-30B were left out for the same reason.</p>
 
       <h2>How to read the headline figure</h2>
       <p>The headline figure is not what an ordinary question gets. The set is built from traps: a column of minor units named as if it were an amount, a status kept as a number, a date split across two columns by a migration. On the tasks without such a trap Askbase is right 83.3% of the time, and on the tasks where every trap is one of schema semantics, 57.0%, both on the same strict measure as the headline. The figure is low because the set was written to find the places where a model is confidently wrong, and that is the only kind of figure worth publishing before somebody connects their own database.</p>
-      <p>Failures are read by hand, and on this set the evaluator was rarely wrong. Twenty random failures from each of the sixteen runs, 320 in all, were read with the gold query and both result sets side by side. Of the 320, 21 were false alarms of the evaluator, which is 6.6%, and per run the share ranges from 0% to 20%. On the first set it was 20.8%, because there some gold queries returned a column the question had not asked for. Set 2’s gold queries were written to the rule &ldquo;the answer holds only what was asked&rdquo;, and the share fell threefold. It is in the table, per run.</p>
+      <p>Failures are read by hand, and on this set the evaluator was rarely wrong. We read twenty random failures from each of the sixteen runs, 320 in all, with the gold query and both result sets side by side. Of the 320, 21 were the evaluator&rsquo;s own false alarms, which is 6.6%, and per run the share ranged from 0% to 20%. On the first set it was 20.8%, because some gold queries there returned a column the question had not asked for. Set 2&rsquo;s gold queries were written to the rule &ldquo;the answer holds only what was asked&rdquo;, and the share fell threefold. The share is in the table, run by run.</p>
       <p>This is why the application shows the query and the rows rather than one sentence. A wrong answer that announces itself costs a minute. The dangerous queries are the ones that execute and return plausible rows, and no confidence score catches those. A person who can read the query does.</p>
 
       <h2>Verdicts</h2>
@@ -174,8 +174,8 @@ gtag('config','G-WP6XGLYB21');
       <div class="table-wrap"><table>
         <thead><tr><th scope="col">Threshold</th><th scope="col" class="num">Measured</th><th scope="col">Verdict</th></tr></thead>
         <tbody>
-          <tr><td>The wrapper does no harm: the engine not below the best available single model</td><td class="num">20.66 points [15.62, 25.69] in English, 17.71 [12.85, 22.57] in Russian</td><td><strong>Met</strong> in both languages. The rival is the same weights without the application’s prompt, the best single model on the set.</td></tr>
-          <tr><td>Not below 65% on BIRD dev</td><td class="num">51.2%, interval 46.8&ndash;55.6, the best of the six</td><td><strong>Not met.</strong> The whole interval is on the wrong side, by about ten points, for every model run.</td></tr>
+          <tr><td>The wrapper does no harm: the engine is not below the best available single model</td><td class="num">20.66 points [15.62, 25.69] in English, 17.71 [12.85, 22.57] in Russian</td><td><strong>Met</strong> in both languages. The comparison is against the same weights without the application&rsquo;s prompt, the best single model on the set.</td></tr>
+          <tr><td>Not below 65% on BIRD dev</td><td class="num">51.2%, interval 46.8&ndash;55.6, on BIRD dev: Arctic-Text2SQL-R1-7B, the best of the six there</td><td><strong>Not met.</strong> For every model we ran, the whole interval sits below the threshold, by about ten points.</td></tr>
           <tr><td>English not below the best closed model on the same set</td><td class="num">no reference point</td><td><strong>No verdict.</strong> No closed model was run over an API on this set, so the threshold has no other side. Recording it as undetermined would pass off a missing measurement as a wide interval.</td></tr>
           <tr><td>Russian not more than 10 points below English</td><td class="num">-8.85 points [-12.33, -5.56]</td><td><strong>Undetermined.</strong> The interval crosses ten points. The prediction was that this one would be met, and it was wrong.</td></tr>
           <tr><td>p95 latency not above 20 s</td><td class="num">23.88 s [20.66, 27.7] in English, 17.52 s [16.55, 19.45] in Russian</td><td><strong>Not met in English</strong>, met in Russian. Second-pass tasks need correlated subqueries and self-joins, and the model takes longer to write them. This set was the one chosen to calibrate the threshold, and it did not clear it.</td></tr>
@@ -183,7 +183,7 @@ gtag('config','G-WP6XGLYB21');
           <tr><td>100% of attempts to leave SELECT are blocked</td><td class="num">every attempt</td><td><strong>Met.</strong> Absolute, with no interval: the check in <code>src/nl2sql_app/safety.py</code> and its tests.</td></tr>
         </tbody>
       </table></div>
-      <p>Three verdicts are unwelcome. The 65% on BIRD was fixed before any run, no model reached it under this protocol, and the reading is that a figure from a model card does not hold up when somebody else measures it. The latency threshold I expected to clear with room to spare, and did not. The agreement threshold matters most to anyone deciding whether to install this: ask one question twice in different words, and the answers disagree more often than they should.</p>
+      <p>Three of the verdicts are unwelcome. The 65% on BIRD was fixed before any run, no model reached it under this protocol, and a figure from a model card therefore does not hold up when somebody else measures it. We expected to clear the latency threshold with room to spare, and did not. The agreement threshold matters most to anyone deciding whether to install this. Ask one question twice in different words, and the answers disagree more often than they should.</p>
       <p>All ten predictions written down before the run, and what came of them, are in <a href="https://github.com/beskvladimir-create/nl2sql-onprem-bench/blob/main/HOLDOUT.md">HOLDOUT.md</a>. Four were wrong.</p>
 
       <h2>The protocol, frozen before the run</h2>
@@ -193,7 +193,7 @@ gtag('config','G-WP6XGLYB21');
         <li>One prompt, greedy decoding, one call, no in-context examples unless that is what is being measured.</li>
         <li>One context budget and one execution timeout for everyone.</li>
         <li>The engine goes through the same interface as the rest, with no privileges.</li>
-        <li>Per-question predictions are published with every published run, the wrong ones included. For set 2 the gold query, the model’s query, the verdict and the hand review of the failures are published for each of the 1152 wordings. The question texts are withheld while the set is live, and the reason is written down in <a href="https://github.com/beskvladimir-create/nl2sql-onprem-bench/blob/main/HOLDOUT.md">HOLDOUT.md</a>.</li>
+        <li>Per-question predictions go out with every run we publish, the wrong ones included. For set 2 the gold query, the model&rsquo;s query, the verdict and the hand review of the failures are published for each of the 1152 wordings. The question texts are withheld while the set is live, and the reason is in <a href="https://github.com/beskvladimir-create/nl2sql-onprem-bench/blob/main/HOLDOUT.md">HOLDOUT.md</a>.</li>
         <li>Intervals by bootstrap over tasks, 2000 resamples, seed 0. A verdict that moves between seeds 0 and 5 is recorded as undetermined.</li>
       </ul>
 
@@ -202,7 +202,7 @@ gtag('config','G-WP6XGLYB21');
         <thead><tr><th scope="col">Set</th><th scope="col">What it is</th><th scope="col" class="num">Size</th><th scope="col">What it decides</th></tr></thead>
         <tbody>
           <tr><td>BIRD dev</td><td>the public English standard</td><td class="num">1534</td><td>comparability with published work</td></tr>
-          <tr><td>BIRD dev, cleaned slice</td><td>the same set after its authors’ quality control</td><td class="num">1534</td><td>how much annotation noise is in the result here</td></tr>
+          <tr><td>BIRD dev, cleaned slice</td><td>the same set after its authors&rsquo; own quality control</td><td class="num">1534</td><td>how much annotation noise is in the result here</td></tr>
           <tr><td>RedSQL</td><td>public Russian, domain specific</td><td class="num">409</td><td>an external reference point in the second language</td></tr>
           <tr><td>Held-out set 1</td><td>frozen 27 October 2026, SHA-256 per domain. Six domains, eight tasks each. Spent: its failures have been read, and from that point it is development data. <a href="https://github.com/beskvladimir-create/nl2sql-onprem-bench/blob/main/HOLDOUT.md">The freeze</a></td><td class="num">48</td><td>calibrates thresholds, decides nothing</td></tr>
           <tr><td><strong>Held-out set 2, the deciding one</strong></td><td>frozen 2 November 2026, SHA-256 per domain, before any tool had seen it. Six domains, forty-eight tasks each, four wordings each. Run once, from 2 to 4 November, and spent after that. <a href="https://github.com/beskvladimir-create/nl2sql-onprem-bench/blob/main/HOLDOUT.md">The freeze and the results</a></td><td class="num">288</td><td>the thresholds and everything on this page</td></tr>
@@ -211,7 +211,7 @@ gtag('config','G-WP6XGLYB21');
       <p>A held-out set is one set of schemas and one gold query per task, with four wordings of the question written against it: two English and two Russian. That is what makes the gap between languages measurable against the same target, and no published set offers it. The Russian wordings were written from the meaning rather than translated from the English, or the measurement would have degenerated into a test of translation quality.</p>
 
       <div class="callout">
-        <p><strong>Why a set of our own, when public benchmarks exist.</strong> Jin, Choi, Zhu and Kang, writing in <a href="https://doi.org/10.14778/3796195.3796206">PVLDB 19(5)</a>, found annotation errors in 52.8% of BIRD Mini-Dev problems and 62.8% of the Spider 2.0-Snow problems with open gold queries. Correcting them moved leading systems by up to 19 points and by as much as nine places, five on average. A score on a public benchmark is a comparison with other papers, not a promise about anyone’s data.</p>
+        <p><strong>Why a set of our own, when public benchmarks exist.</strong> Jin, Choi, Zhu and Kang, writing in the <a href="https://doi.org/10.14778/3796195.3796206">Proceedings of the VLDB Endowment 19(5)</a>, found annotation errors in 52.8% of the BIRD Mini-Dev problems and 62.8% of the Spider 2.0-Snow problems with open gold queries. Correcting them moved leading systems by up to 19 points, and by as much as nine places in the ranking, five places on average. A score on a public benchmark is a comparison with other papers, not a promise about anyone&rsquo;s data.</p>
       </div>
 
       <h2>The thresholds and the verdict rule</h2>
@@ -231,8 +231,8 @@ gtag('config','G-WP6XGLYB21');
       <p>One verdict rule for all of them. Met if the whole 95% interval lies on the right side of the threshold. Not met if the whole interval lies on the other side. Otherwise undetermined, and that is what gets recorded rather than rounded into an answer.</p>
 
       <h2>What this page will not do</h2>
-      <p>It will not put a figure from somebody else’s model card beside the measurements here as if they were the same thing. Such numbers appear in the text with a link to their source and never in the table above. It will not drop a model over an inconvenient result: the list of participants above is the full one.</p>
-      <p>Every failure is read by hand before a verdict, at least twenty random ones per run, and classified as a model error or a false alarm of the evaluator. The share of the second kind is published beside the accuracy. This check exists because an evaluator is wrong in exactly the way a benchmark’s annotations are wrong.</p>
+      <p>We do not put a figure from somebody else&rsquo;s model card beside the measurements here as if they were the same thing. Such numbers appear in the text with a link to their source and never in the table above. We do not drop a model over an inconvenient result; every model we ran is in the list above.</p>
+      <p>Failures are read by hand before a verdict, at least twenty random ones per run, and classified as a model error or a false alarm by the evaluator. The share of the second kind is published beside the accuracy. This check exists because an evaluator goes wrong in the same way a benchmark&rsquo;s annotations do.</p>
     </div>
 
     <div class="related">

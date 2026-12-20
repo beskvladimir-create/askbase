@@ -6,9 +6,9 @@
 
 Use the repository: **Security** then **Report a vulnerability**, at
 [github.com/beskvladimir-create/askbase/security/advisories/new](https://github.com/beskvladimir-create/askbase/security/advisories/new).
-The thread is visible to you and to me and to nobody else, and the advisory
+The thread is visible to you and to us and to nobody else, and the advisory
 that comes out of it is published from the same place once the fix is out. That
-is the path I prefer, because it keeps the report, the fix and the advisory
+is the path we prefer, because it keeps the report, the fix and the advisory
 together.
 
 Email **admin@besk.tech** with "Askbase" in the subject if you would rather not

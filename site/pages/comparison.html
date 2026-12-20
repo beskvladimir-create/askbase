@@ -3,10 +3,10 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Askbase</a> / Comparison</nav>
     <div class="eyebrow">Comparison &middot; checked 4 November 2026</div>
-    <h1>Where each of these tools sends your schema</h1>
+    <h1>Nine text-to-SQL tools, checked against their own repositories</h1>
     <!--byline-->
     <div class="prose">
-      <p class="lead">Eight tools are commonly recommended for asking a database questions in plain language, and Askbase is the ninth entry in the table below. I checked each one against its own repository, licence file and pricing page rather than against a review. Here is what that turned up.</p>
+      <p class="lead">These eight tools are the ones most often recommended when a database has to be queried in plain language, and Askbase is the ninth entry in the table below. Each entry comes from the project&rsquo;s own repository, licence file and pricing page, not from a review. Here is what that turned up.</p>
 
       <div class="stats">
         <div><b>2</b><span>projects are no longer maintained: Vanna was archived on 2 February 2026 with 23,804 stars; Dataherald has had no commit on its default branch since 11 July 2024</span></div>
@@ -33,7 +33,7 @@
             <td>MIT, free to use</td>
             <td>in development</td>
             <td><strong>on the user&rsquo;s machine</strong></td>
-            <td><span data-when="results">{=qwen25-coder-14b|set2-app-en|ex_accuracy}% on my frozen set, 95% interval {=qwen25-coder-14b|set2-app-en|ex_ci.low}&ndash;{=qwen25-coder-14b|set2-app-en|ex_ci.high}</span><span data-when="pending">measured under a protocol fixed before the run</span></td>
+            <td><span data-when="results">{=qwen25-coder-14b|set2-app-en|ex_accuracy}% on our frozen set, 95% interval {=qwen25-coder-14b|set2-app-en|ex_ci.low}&ndash;{=qwen25-coder-14b|set2-app-en|ex_ci.high}</span><span data-when="pending">measured under a protocol fixed before the run</span></td>
           </tr>
           <tr>
             <td><a href="https://www.askyourdatabase.com/pricing">AskYourDatabase</a></td>
@@ -105,15 +105,15 @@
       <p>WrenAI is multi-licensed by path. The core, SDK, skills and examples are Apache-2.0 and the documentation is CC BY 4.0. The repository also ships the text of AGPL-3.0 in advance, for modules that do not exist yet, and states that the licence table will be updated when they appear. The names and logos are trademarks and are not covered by any of those licences.</p>
 
       <h2>The column that is empty for everyone</h2>
-      <p>I could not find a published execution accuracy on a public benchmark, measured under a stated protocol, for any of the eight tools above. Several publish demonstrations. Several are built on models whose authors publish benchmark figures, which is a different claim: a figure for a model is not a figure for the tool wrapped around it.</p>
+      <p>For the eight tools above we could not find a published execution accuracy on a public benchmark, measured under a stated protocol. Several publish demonstrations. Several are built on models whose authors publish benchmark figures, which is a different claim. A figure for a model is not a figure for the tool wrapped around it.</p>
       <p>Askbase fills it. The protocol was fixed in advance, the questions were frozen with a SHA-256 digest before any tool ran on them, and the build substitutes the figures on this site from the results files rather than anyone typing them into the page. The figure is not flattering and the <a href="/model-ranking/">ranking page</a> says why: the set was written to find the places where a model is confidently wrong. Every prediction behind it is published, the wrong ones included.</p>
 
       <div class="callout">
-        <p><strong>Why a frozen set, rather than a public benchmark alone.</strong> Jin, Choi, Zhu and Kang, writing in <a href="https://doi.org/10.14778/3796195.3796206">PVLDB 19(5)</a>, found annotation errors in 52.8% of BIRD Mini-Dev problems and 62.8% of the Spider 2.0-Snow problems with open gold queries. Correcting them moved leading systems by up to 19 points, and by as much as nine places in the ranking, five on average. An absolute score on a public benchmark is therefore not a promise about anyone&rsquo;s data, mine included.</p>
+        <p><strong>Why a frozen set, rather than a public benchmark alone.</strong> Published work has found annotation errors in half the problems of the public text-to-SQL benchmarks, and correcting them moves leading systems by up to 19 points. An absolute score on a public benchmark is therefore not a promise about anyone&rsquo;s data, ours included. The study, the figures and what they mean for the number on this page are set out on the <a href="/model-ranking/">model ranking page</a>.</p>
       </div>
 
       <h2>How to check this page</h2>
-      <p>Every licence and commit date above can be read from the GitHub API in a few seconds, and every price from the vendor&rsquo;s pricing page. Prices change, so this page carries the date it was checked, and the date is updated when the page is. If you find a figure that has moved, or a tool that belongs here and is missing, write to me and I will correct it.</p>
+      <p>Every licence and commit date above can be read from the GitHub API in a few seconds, and every price from the vendor&rsquo;s pricing page. Prices change, so this page carries the date of the check, and the date is updated when the page is. If you find a figure that has moved, or a tool that belongs here and is missing, write to us and we will correct it.</p>
     </div>
 
     <div class="related">
