@@ -64,56 +64,56 @@ class Route:
 ROUTES: dict[str, Route] = {
     "index": Route(
         "", "en",
-        "Askbase: ask your database in plain words",
+        "Local text-to-SQL app for your own database | Askbase",
         "A desktop application that answers questions about your own database. "
         "The model runs on your machine, so the question and the data never leave it.",
         twin="ru-index", signed=False,
     ),
     "ru-index": Route(
         "ru", "ru",
-        "Askbase: спросите свою базу обычными словами",
+        "Вопросы к базе без SQL на своём компьютере | Askbase",
         "Настольное приложение, которое отвечает на вопросы к вашей базе данных. "
         "Модель работает на вашем компьютере, вопрос и данные его не покидают.",
         twin="index", signed=False,
     ),
     "install": Route(
         "install", "en",
-        "Askbase: install on macOS, signed and notarised",
+        "Install Askbase on macOS, signed and notarised",
         "Download the signed and notarised build for macOS on Apple Silicon, "
         "check the disk image yourself, and install the local model it answers with.",
         twin="ru-ustanovka", signed=False,
     ),
     "ru-ustanovka": Route(
         "ru/ustanovka", "ru",
-        "Askbase: установка на macOS, подпись и нотаризация",
+        "Как установить Askbase на macOS: подпись и нотаризация",
         "Скачайте подписанную и нотаризованную сборку для macOS на Apple Silicon, "
         "проверьте образ сами и поставьте локальную модель, которой он отвечает.",
         twin="install", signed=False,
     ),
     "model-ranking": Route(
         "model-ranking", "en",
-        "Askbase: open text-to-SQL model ranking",
+        "Open text-to-SQL models ranked on a held-out set | Askbase",
         "Six open text-to-SQL models measured under one protocol, published before the "
         "run, on a held-out set frozen with a digest. Every prediction is published.",
         twin="ru-reyting",
     ),
     "ru-reyting": Route(
         "ru/reyting-modeley", "ru",
-        "Askbase: открытый рейтинг моделей text-to-SQL",
+        "Рейтинг открытых моделей text-to-SQL | Askbase",
         "Шесть открытых моделей text-to-SQL, измеренных по одному протоколу, который "
         "опубликован до прогона, на отложенном наборе с замороженным хешем.",
         twin="model-ranking",
     ),
     "read-only-access": Route(
         "read-only-access", "en",
-        "Askbase: read-only access",
+        "Create a read-only role in PostgreSQL and MySQL | Askbase",
         "Every statement Askbase runs against your database, and ready SQL for a "
         "read-only role in PostgreSQL and MySQL that cannot do anything else.",
         twin="ru-dostup", signed=False,
     ),
     "ru-dostup": Route(
         "ru/dostup-tolko-chtenie", "ru",
-        "Askbase: доступ только на чтение",
+        "Роль только на чтение в PostgreSQL и MySQL | Askbase",
         "Какие запросы Askbase выполняет в вашей базе и готовый SQL для роли только "
         "на чтение в PostgreSQL и MySQL, которая больше ничего не умеет.",
         twin="read-only-access", signed=False,
@@ -128,42 +128,42 @@ ROUTES: dict[str, Route] = {
     ),
     "comparison": Route(
         "comparison", "en",
-        "Askbase compared with other text-to-SQL tools",
+        "Nine text-to-SQL tools compared | Askbase",
         "What the existing text-to-SQL tools do, under which licence, and where the "
         "model runs. Eight products checked against their own documentation.",
         twin="ru-sravnenie",
     ),
     "where-your-data-goes": Route(
         "where-your-data-goes", "en",
-        "Askbase: where your data goes",
+        "Where text-to-SQL tools send your schema | Askbase",
         "Which products send your schema and your questions off your machine and "
         "which do not, product by product, including what we could not confirm.",
         twin="ru-kuda-uhodyat-dannye",
     ),
     "author": Route(
         "author", "en",
-        "Askbase: author, Vladimir Beskorovainyi",
+        "Vladimir Beskorovainyi, author of Askbase",
         "Vladimir Beskorovainyi, Besk Tech. Who built Askbase, the benchmark it grew "
         "from, and the papers and datasets behind the figures on this site.",
         twin="ru-avtor",
     ),
     "ru-sravnenie": Route(
         "ru/sravnenie", "ru",
-        "Askbase в сравнении с другими инструментами text-to-SQL",
+        "Сравнение девяти инструментов text-to-SQL | Askbase",
         "Что умеют существующие инструменты text-to-SQL, под какой лицензией и где "
         "работает модель. Восемь продуктов сверены с их собственной документацией.",
         twin="comparison",
     ),
     "ru-kuda-uhodyat-dannye": Route(
         "ru/kuda-uhodyat-dannye", "ru",
-        "Askbase: куда уходят данные",
+        "Куда инструменты text-to-SQL отправляют вашу схему | Askbase",
         "Какие продукты отправляют вашу схему и ваши вопросы за пределы компьютера, "
         "а какие нет, продукт за продуктом, включая то, что проверить не удалось.",
         twin="where-your-data-goes",
     ),
     "ru-avtor": Route(
         "ru/avtor", "ru",
-        "Askbase: автор, Владимир Бескоровайный",
+        "Владимир Бескоровайный, автор Askbase",
         "Владимир Бескоровайный, Besk Tech. Кто сделал Askbase, из какого бенчмарка он "
         "вырос, какие статьи и наборы данных стоят за числами на этом сайте.",
         twin="author",
@@ -173,14 +173,14 @@ ROUTES: dict[str, Route] = {
     # rather than an undertaking.
     "privacy": Route(
         "privacy", "en",
-        "Askbase: privacy notice and what is recorded",
+        "Privacy notice: what the app and site record | Askbase",
         "The application sends nothing anywhere. This site measures visits only after "
         "you agree. What is written where, who holds it, and how to have it removed.",
         twin="ru-konfidentsialnost", signed=False,
     ),
     "ru-konfidentsialnost": Route(
         "ru/konfidentsialnost", "ru",
-        "Askbase: уведомление о приватности и что записывается",
+        "Конфиденциальность: что записывают программа и сайт | Askbase",
         "Приложение не отправляет ничего никуда. Сайт считает посещения только после "
         "вашего согласия. Что где записано, у кого лежит и как это удалить.",
         twin="privacy", signed=False,
